@@ -1,0 +1,113 @@
+JELLYFISH PARENTAL CONTROLS - PLIKI W FOLDERZE assets
+======================================================
+
+Wrzuć tutaj swoje pliki DOKŁADNIE pod poniższymi nazwami - aplikacja
+automatycznie je wykryje i użyje. Nic nie trzeba zmieniać w kodzie.
+Wszystko jest opcjonalne: jeśli danego pliku nie ma, aplikacja używa
+swojego wbudowanego, programowo rysowanego wyglądu domyślnego (meduza/
+dzwonek/emoji), więc brak pliku niczego nie psuje.
+
+WAŻNE: ten folder assets/ musi leżeć DOKŁADNIE obok main.py (czyli w tym
+samym folderze co main.py, paths.py itd.) - to jedyne miejsce, którego
+aplikacja szuka.
+
+LOGO I IKONY OKIEN
+------------------
+
+logo.png
+    Główne logo aplikacji. Pokazywane w oknach Panelu Rodzica/Ustawień
+    (górny pasek, popupy itd.). Zalecane: kwadratowe, PNG z przezroczystym
+    tłem, min. 256x256 px.
+
+icon.ico
+    Ikona aplikacji w formacie .ico (wielorozmiarowa, np. 16/32/48/256 px).
+    Używana jako ikona okien, jeśli logo.png akurat nie jest dostępne.
+
+tray_icon.png
+    Ikona pokazywana w zasobniku systemowym (obok zegara, przy strzałce
+    "pokaż ukryte ikony"). Jeśli go nie ma, aplikacja użyje icon.ico albo
+    logo.png. Jeśli i tych nie ma, rysuje własną ikonę dzwonka, która
+    zmienia kolor (zielony -> pomarańczowy -> czerwony) wraz z malejącym
+    pozostałym czasem dziecka.
+    UWAGA: własny plik ikony w zasobniku jest STATYCZNY - nie zmienia
+    koloru w zależności od pozostałego czasu, tak jak robi to domyślny
+    dzwonek. Zalecane: kwadratowe PNG z przezroczystym tłem, 64x64 px.
+
+power_icon.png
+    Ikona przycisku zasilania w prawym dolnym rogu EKRANU BLOKADY. Po
+    kliknięciu pokazuje menu: Wyłącz komputer / Uśpij / Uruchom ponownie
+    (dostępne bez podawania PIN-u rodzica). Jeśli pliku nie ma, pokazuje
+    się zapasowy symbol tekstowy "⏻". Zalecane: kwadratowe PNG z
+    przezroczystym tłem, 64x64 px.
+
+IKONY PANELU RODZICA (folder assets/icons/)
+--------------------------------------------
+
+Wszystkie poniższe ikony Panelu Rodzica (nawigacja, karty, wiersze
+ustawień, przyciski) też można podmienić - wrzuć pliki PNG z przezroczystym
+tłem do podfolderu assets/icons/, pod dokładnie tymi nazwami. Zalecany
+rozmiar: kwadratowe PNG, ok. 64x64 px (aplikacja sama przeskaluje).
+
+  assets/icons/nav_panel.png    - pozycja "Panel" w menu bocznym (domyślnie 🏠)
+  assets/icons/children.png     - pozycja "Dzieci" w menu, znaczek przy imieniu
+                                   dziecka, ikona zakresu ciekawostki (domyślnie 🧒)
+  assets/icons/nav_facts.png    - pozycja "Ciekawostki" w menu bocznym (domyślnie 💡)
+  assets/icons/nav_devices.png  - pozycja "Urządzenia" w menu bocznym (domyślnie 📱)
+  assets/icons/family.png       - nagłówek karty powitalnej konta rodzica (domyślnie 👨‍👩‍👧)
+  assets/icons/clock.png        - nagłówek karty "Pozostały czas" (domyślnie 🕐)
+  assets/icons/calendar.png     - nagłówek karty "Limit dzienny" (domyślnie 📅)
+  assets/icons/language.png     - wiersz "Zmień język" w ustawieniach, znacznik
+                                   zasięgu "globalna" ciekawostki (domyślnie 🌐)
+  assets/icons/lock.png         - wiersz "Zmień PIN", przycisk "Zablokuj teraz"
+                                   (domyślnie 🔒)
+  assets/icons/device.png       - wiersz "Zmień nazwę urządzenia" (domyślnie 💻)
+  assets/icons/firebase.png     - NIEUŻYWANE, można usunąć (dawny wiersz "Zmień adres Firebase" nie istnieje już w ustawieniach)
+  assets/icons/warning.png      - ostrzeżenie "brak połączenia z Appwrite" (domyślnie ⚠️)
+  assets/icons/remove.png       - przycisk usuwania ciekawostki (domyślnie ✕)
+  assets/icons/rename.png       - przycisk "Zmień nazwę" przy dziecku (domyślnie ✏️)
+  assets/icons/refresh.png      - przycisk odświeżania listy dzieci (domyślnie ↻)
+  assets/icons/add.png          - przycisk dodawania nowej ciekawostki (domyślnie ＋)
+
+DŹWIĘKI OSTRZEŻEŃ
+------------------
+
+dzwonek.mp3
+    Dźwięk odtwarzany przy KOŃCOWYM ostrzeżeniu (tuż przed zablokowaniem
+    komputera dziecku).
+
+warn.mp3
+    Dźwięk odtwarzany przy WCZEŚNIEJSZYCH ostrzeżeniach (np. "zostało 10
+    minut", "zostało 5 minut").
+
+Oba pliki: format MP3, krótkie (1-3 sekundy), niezbyt głośne - grają w
+tle bez ostrzeżenia.
+
+PODSUMOWANIE NAZW PLIKÓW
+-------------------------
+  logo.png              - logo w oknach aplikacji
+  icon.ico               - ikona okien (zapasowo, gdy brak logo.png)
+  tray_icon.png           - ikona w zasobniku systemowym
+  power_icon.png          - ikona przycisku zasilania na ekranie blokady
+  icons/nav_panel.png     - ikona pozycji "Panel" w menu
+  icons/children.png      - ikona "Dzieci" / dziecka / zakresu ciekawostki
+  icons/nav_facts.png     - ikona pozycji "Ciekawostki" w menu
+  icons/nav_devices.png    - ikona pozycji "Urządzenia" w menu
+  icons/family.png        - ikona karty powitalnej rodzica
+  icons/clock.png         - ikona karty "Pozostały czas"
+  icons/calendar.png      - ikona karty "Limit dzienny"
+  icons/language.png      - ikona "Zmień język" / zakres "globalna"
+  icons/lock.png          - ikona "Zmień PIN" / przycisk blokady
+  icons/device.png        - ikona "Zmień nazwę urządzenia"
+  icons/firebase.png      - NIEUŻYWANE, można usunąć
+  icons/warning.png       - ikona ostrzeżenia o braku połączenia z Appwrite
+  icons/remove.png        - ikona usuwania ciekawostki
+  icons/rename.png        - ikona zmiany nazwy dziecka
+  icons/refresh.png       - ikona odświeżania listy dzieci
+  icons/add.png           - ikona dodawania ciekawostki
+  dzwonek.mp3              - dźwięk końcowego ostrzeżenia
+  warn.mp3                 - dźwięk wcześniejszych ostrzeżeń
+
+Logo NIE jest podmieniane z poziomu samej aplikacji - jedyny sposób to
+wrzucenie pliku logo.png ręcznie do tego folderu, dokładnie jak opisano
+wyżej.
+

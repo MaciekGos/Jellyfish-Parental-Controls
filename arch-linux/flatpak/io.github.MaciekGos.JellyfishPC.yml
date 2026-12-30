@@ -1,0 +1,119 @@
+app-id: io.github.MaciekGos.JellyfishPC
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+command: jellyfishpc
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=x11
+  - --socket=pulseaudio
+  - --filesystem=home
+  - --device=dri
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.secrets
+  - --own-name=org.kde.*
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /lib/*.a
+  - /lib/*.la
+  - /share/doc
+  - /share/gtk-doc
+  - /share/man
+
+modules:
+  # AppIndicator3 + typelib dla pystray (ikona w zasobniku pod KDE/FlowOS).
+  - shared-modules/libappindicator/libappindicator-gtk3-introspection-12.10.json
+
+  # Zależności Pythona (koła manylinux / pure-python, z hashami).
+  - python3-requirements.yaml
+
+  # PyGObject - pystray używa gi.repository.Gtk i AppIndicator3.
+  - name: pygobject
+    buildsystem: meson
+    config-opts:
+      - -Dpycairo=disabled
+      - -Dtests=false
+    sources:
+      - type: archive
+        url: https://files.pythonhosted.org/packages/source/P/PyGObject/pygobject-3.58.2.tar.gz
+        sha256: 8247a76cf09b259e604d2d57320aecd5f4e904c20ce85604030f8678e3ea49e9
+
+  # Runtime freedesktop nie zawiera Tcl/Tk ani modułu tkinter.
+  - name: tcl
+    buildsystem: simple
+    build-commands:
+      - cd unix && ./configure --prefix=/app --enable-shared --disable-static
+      - cd unix && make -j${FLATPAK_BUILDER_N_JOBS}
+      - cd unix && make install
+      - chmod u+w /app/lib/libtcl8.6.so* || true
+    sources:
+      - type: archive
+        url: https://prdownloads.sourceforge.net/tcl/tcl8.6.16-src.tar.gz
+        sha256: 91cb8fa61771c63c262efb553059b7c7ad6757afa5857af6265e4b0bdc2a14a5
+
+  - name: tk
+    buildsystem: simple
+    build-commands:
+      - cd unix && ./configure --prefix=/app --enable-shared --disable-static --with-tcl=/app/lib
+      - cd unix && make -j${FLATPAK_BUILDER_N_JOBS}
+      - cd unix && make install
+      - chmod u+w /app/lib/libtk8.6.so* || true
+    sources:
+      - type: archive
+        url: https://prdownloads.sourceforge.net/tcl/tk8.6.16-src.tar.gz
+        sha256: be9f94d3575d4b3099d84bc3c10de8994df2d7aa405208173c709cc404a7e5fe
+
+  - name: python-tkinter
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/lib/python3.14/site-packages
+      - cp -a Lib/tkinter /app/lib/python3.14/site-packages/
+      - gcc -shared -fPIC -O2 -I/app/include -I/usr/include/python3.14 -I/usr/include/python3.14/internal -o /app/lib/python3.14/site-packages/_tkinter.cpython-314-x86_64-linux-gnu.so Modules/_tkinter.c -L/app/lib -ltk8.6 -ltcl8.6 -lX11 -lpthread -ldl -lm
+    sources:
+      - type: archive
+        url: https://www.python.org/ftp/python/3.14.10/Python-3.14.10.tar.xz
+        sha256: de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032
+
+  - name: jellyfishpc
+    buildsystem: simple
+    build-commands:
+      - install -d /app/share/jellyfishpc
+      - cp -a *.py assets requirements-linux.txt README_LINUX.md /app/share/jellyfishpc/
+      - install -Dm755 flatpak/jellyfishpc.sh /app/bin/jellyfishpc
+      - install -Dm644 flatpak/io.github.MaciekGos.JellyfishPC.desktop /app/share/applications/io.github.MaciekGos.JellyfishPC.desktop
+      - install -Dm644 flatpak/io.github.MaciekGos.JellyfishPC.metainfo.xml /app/share/metainfo/io.github.MaciekGos.JellyfishPC.metainfo.xml
+      - install -Dm644 flatpak/io.github.MaciekGos.JellyfishPC.png /app/share/icons/hicolor/512x512/apps/io.github.MaciekGos.JellyfishPC.png
+      - install -Dm644 flatpak/icons/256x256/io.github.MaciekGos.JellyfishPC.png /app/share/icons/hicolor/256x256/apps/io.github.MaciekGos.JellyfishPC.png
+      - install -Dm644 flatpak/icons/128x128/io.github.MaciekGos.JellyfishPC.png /app/share/icons/hicolor/128x128/apps/io.github.MaciekGos.JellyfishPC.png
+      - install -Dm644 flatpak/icons/64x64/io.github.MaciekGos.JellyfishPC.png /app/share/icons/hicolor/64x64/apps/io.github.MaciekGos.JellyfishPC.png
+      # Czcionki Phosphor są już w assets/fonts; link symboliczny dla starszych ścieżek nie jest potrzebny.
+    sources:
+      - type: dir
+        path: ..
+        skip:
+          - flatpak/build-dir
+          - flatpak/.flatpak-builder
+          - "**/__pycache__"
+          - .venv
+          - legacy
+          - dist-arch
+          - local_test
+          - tests
+          - installer
+          - electron
+          - guide-assets
+          - screenshots
+          - "*.bak*"
+          - "*.pyc"
+          - "*.log"
+          - build_log.txt
+          - databasegenerating.html
+          - installation.html
+          - privacy.html
+          - terms.html

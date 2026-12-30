@@ -1,0 +1,16 @@
+[Unit]
+Description=JellyfishPC root watchdog (Linux)
+After=systemd-user-sessions.service jellyfishpc-broker.service
+Wants=jellyfishpc-broker.service
+ConditionPathExists=/usr/share/jellyfishpc/linux_watchdog.py
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/share/jellyfishpc/linux_watchdog.py
+Restart=always
+RestartSec=2
+User=root
+Nice=5
+
+[Install]
+WantedBy=multi-user.target

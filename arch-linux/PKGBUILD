@@ -1,0 +1,67 @@
+# Maintainer: JellyfishPC Linux port
+pkgname=jellyfishpc
+pkgver=1.2.7
+pkgrel=1
+pkgdesc="Jellyfish Parental Controls - Linux/Arch port"
+arch=('x86_64')
+url="https://github.com/"
+license=('custom')
+optdepends=(
+    'sway: opcjonalna sesja kioskowa na Waylandzie'
+    'xorg-xwayland: X11/Tk w sesji kioskowej sway'
+)
+depends=(
+    'python'
+    'python-pillow'
+    'python-psutil'
+    'electron'
+    'python-pystray'
+    'python-pygame'
+    'python-xlib'
+    'python-keyring'
+    'python-mss'
+    'tk'
+    'xdg-utils'
+)
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('SKIP')
+install="$pkgname.install"
+
+package() {
+    cd "$srcdir/$pkgname-$pkgver"
+
+    install -d "$pkgdir/usr/share/jellyfishpc"
+    install -d "$pkgdir/usr/bin"
+    install -d "$pkgdir/usr/share/applications"
+    install -d "$pkgdir/usr/share/pixmaps"
+    install -d "$pkgdir/etc/xdg/autostart"
+
+    cp -a assets ./*.py "$pkgdir/usr/share/jellyfishpc/"
+    install -d "$pkgdir/usr/share/jellyfishpc/electron"
+    cp -a electron/main.js electron/preload.js electron/lock.html electron/renderer electron/assets "$pkgdir/usr/share/jellyfishpc/electron/"
+    install -Dm644 README_LINUX.md "$pkgdir/usr/share/jellyfishpc/README_LINUX.md"
+    install -Dm644 requirements-linux.txt "$pkgdir/usr/share/jellyfishpc/requirements-linux.txt"
+    # Kod musi być własnością roota i bez zapisu dla group/other, inaczej
+    # konto dziecka mogłoby podmienić pliki aplikacji albo ją zepsuć.
+    chmod -R u+rwX,go+rX,go-w "$pkgdir/usr/share/jellyfishpc"
+
+    install -Dm755 packaging/jellyfishpc-launcher.sh "$pkgdir/usr/bin/jellyfishpc"
+    install -Dm755 packaging/jellyfishpc-autostart.sh "$pkgdir/usr/bin/jellyfishpc-autostart"
+    install -Dm755 packaging/jellyfishpc-kiosk.sh "$pkgdir/usr/bin/jellyfishpc-kiosk"
+    install -Dm755 jellyfishpc_doctor.sh "$pkgdir/usr/bin/jellyfishpc-doctor"
+    install -Dm644 packaging/jellyfishpc-kiosk.desktop \
+        "$pkgdir/usr/share/wayland-sessions/jellyfishpc-kiosk.desktop"
+    install -Dm644 packaging/jellyfishpc.desktop \
+        "$pkgdir/usr/share/applications/jellyfishpc.desktop"
+    install -Dm644 packaging/jellyfishpc-autostart.desktop \
+        "$pkgdir/etc/xdg/autostart/jellyfishpc.desktop"
+    install -Dm644 packaging/jellyfishpc.service \
+        "$pkgdir/usr/lib/systemd/user/jellyfishpc.service"
+    install -Dm644 packaging/jellyfishpc-watchdog.service \
+        "$pkgdir/usr/lib/systemd/system/jellyfishpc-watchdog.service"
+    install -Dm644 packaging/jellyfishpc-broker.service \
+        "$pkgdir/usr/lib/systemd/system/jellyfishpc-broker.service"
+    install -Dm644 packaging/watchdog.conf.example \
+        "$pkgdir/etc/jellyfishpc/watchdog.conf.example"
+    install -Dm644 assets/logo.png "$pkgdir/usr/share/pixmaps/jellyfishpc.png"
+}

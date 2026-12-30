@@ -1,0 +1,21 @@
+[Unit]
+Description=JellyfishPC broker (protected PIN/roles)
+After=local-fs.target
+Before=jellyfishpc-watchdog.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/share/jellyfishpc/linux_broker.py
+Restart=always
+RestartSec=1
+User=root
+RuntimeDirectory=jellyfishpc
+RuntimeDirectoryMode=0755
+StateDirectory=jellyfishpc
+StateDirectoryMode=0700
+NoNewPrivileges=yes
+PrivateTmp=yes
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

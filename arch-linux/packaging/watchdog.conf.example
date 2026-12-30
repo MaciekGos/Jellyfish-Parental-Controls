@@ -1,0 +1,6 @@
+# /etc/jellyfishpc/watchdog.conf
+# Pusta lista USERS = wszyscy zwykli użytkownicy z aktywną sesją graficzną.
+# USERS=ala bob
+# RETRY_SECONDS=8
+# TICK_SECONDS=1
+# WAYLAND=1

@@ -1,0 +1,38 @@
+TESTY „Połącz z Appwrite” (PKCE, bez własnego serwera)
+=======================================================
+
+Całe łączenie robi sama aplikacja (appwrite_local_oauth.py), tak jak sprawdza
+to skrypt appwrite_probe_v5.py: Authorization Code + PKCE (S256), klient
+publiczny, adres powrotu http://127.0.0.1:53682/callback.
+
+A) TESTY LOKALNE (bez internetu i bez konta Appwrite)
+-----------------------------------------------------
+    python local_test/run_local_test.py     # kreator: 10 scenariuszy
+    python local_test/run_client_test.py    # klient: wiersze, komendy, automatyczne odnawianie sesji, alerty, Realtime, migracja
+    python local_test/run_broker_test.py    # BEZPIECZEŃSTWO: broker jako osobny proces vs konto dziecka/rodzica
+
+Oba używają atrapy local_test/fake_appwrite.py (konsola OAuth + API projektu
+TablesDB z walidacją typów + Realtime po WebSocket). Na końcu:
+"WSZYSTKIE TESTY PRZESZŁY".
+
+Ręczne wypróbowanie okna kreatora z atrapą (Windows, PowerShell):
+    python local_test/fake_appwrite.py                         (1. okno)
+    $env:JELLYFISHPC_APPWRITE_CONSOLE="http://127.0.0.1:54999/v1"
+    python main.py                                             (2. okno)
+Opcje atrapy: --orgs 2, --existing, --granted-other, --no-create,
+--create-variant B, --create-outside-grant, --flaky N, --column-delay S,
+--legacy-queries, --json-only-token.
+
+B) TEST NA PRAWDZIWYM APPWRITE CLOUD
+------------------------------------
+1. W konsoli: Organizacja -> Marketplace -> Add app: typ Public, Redirect URI
+   http://127.0.0.1:53682/callback. client_id = 6ac9f2d5002816863b92.
+2. Najpierw sprawdź platformę skryptem:
+       python appwrite_probe_v5.py --client-id 6ac9f2d5002816863b92 --create-project --full
+3. Uruchom aplikację: Panel Rodzica -> Appwrite -> „Zmień połączenie z Appwrite”
+   -> zaznacz zgody -> „Połącz z Appwrite”. Na ekranie zgody zaznacz projekt
+   (przyda się, jeśli Appwrite nie pozwoli aplikacji założyć nowego).
+
+Zmienne: JELLYFISHPC_OAUTH_CLIENT_ID, JELLYFISHPC_OAUTH_PORT,
+JELLYFISHPC_APPWRITE_CONSOLE, JELLYFISHPC_APPWRITE_REGION (domyślnie fra),
+JELLYFISHPC_APPWRITE_ORIGIN (nagłówek Origin, jak --origin w probe).

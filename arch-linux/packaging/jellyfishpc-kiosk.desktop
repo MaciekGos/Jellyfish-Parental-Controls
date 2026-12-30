@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=JellyfishPC Kiosk
+Comment=JellyfishPC jako jedyna aplikacja (sway + XWayland)
+Exec=/usr/bin/jellyfishpc-kiosk
+Type=Application
+DesktopNames=JellyfishPC

@@ -1,0 +1,44 @@
+_jellyfishpc_trust_installer() {
+    # Bez systemd broker nie wystartuje; nie twórz wtedy "chronionego"
+    # katalogu, bo aplikacja nie mogłaby zapisać PIN-u (fail-closed).
+    command -v systemctl >/dev/null 2>&1 || return 0
+    # Konto, które uruchomiło pacman przez sudo, jest zaufanym rodzicem
+    # przy pierwszej konfiguracji. Bez tego pierwszy PIN wymaga wheel/sudo.
+    local candidate="${SUDO_USER:-${PKEXEC_UID:-}}"
+    [ -n "$candidate" ] || return 0
+    local uid
+    uid="$(id -u "$candidate" 2>/dev/null)" || return 0
+    install -d -m 700 /var/lib/jellyfishpc
+    printf '%s\n' "$uid" > /var/lib/jellyfishpc/trusted_uid
+    chmod 600 /var/lib/jellyfishpc/trusted_uid
+    chown root:root /var/lib/jellyfishpc/trusted_uid
+}
+
+post_install() {
+    _jellyfishpc_trust_installer
+    systemctl daemon-reload >/dev/null 2>&1 || true
+    systemctl enable --now jellyfishpc-broker.service >/dev/null 2>&1 || true
+    # Po aktualizacji pakietu działający broker nadal miałby stary kod;
+    # restart wczytuje nowe pliki (np. poprawki bezpieczeństwa).
+    systemctl try-restart jellyfishpc-broker.service >/dev/null 2>&1 || true
+    systemctl enable --now jellyfishpc-watchdog.service >/dev/null 2>&1 || true
+    echo "JellyfishPC: broker i root watchdog uruchomione (jeśli systemd jest dostępny)."
+    echo "Konfiguracja opcjonalna: /etc/jellyfishpc/watchdog.conf"
+}
+
+post_upgrade() {
+    _jellyfishpc_trust_installer
+    systemctl daemon-reload >/dev/null 2>&1 || true
+    systemctl enable --now jellyfishpc-broker.service >/dev/null 2>&1 || true
+    systemctl try-restart jellyfishpc-broker.service >/dev/null 2>&1 || true
+    systemctl enable --now jellyfishpc-watchdog.service >/dev/null 2>&1 || true
+}
+
+pre_remove() {
+    systemctl disable --now jellyfishpc-broker.service >/dev/null 2>&1 || true
+    systemctl disable --now jellyfishpc-watchdog.service >/dev/null 2>&1 || true
+}
+
+post_remove() {
+    systemctl daemon-reload >/dev/null 2>&1 || true
+}

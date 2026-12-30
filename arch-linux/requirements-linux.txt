@@ -1,0 +1,9 @@
+# JellyfishPC - wersja Linux/Arch (bez komponentów Windows)
+# Górne granice jak w requirements.txt: nowa wersja pakietu nie wchodzi sama.
+pystray>=0.19.5,<1
+python-xlib>=0.33,<1
+Pillow>=10.0.0,<12
+psutil>=5.9.0,<8
+pygame>=2.5.0,<3
+mss>=9.0.0,<11
+keyring>=24.0.0,<26

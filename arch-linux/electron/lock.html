@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>Blokada - JellyfishPC</title>
+  <link rel="stylesheet" href="renderer/shared.css">
+  <style>
+    html, body { background: #0a0d18; color: #e7eaf3; }
+  </style>
+</head>
+<body>
+  <div class="lock-bg" id="lockBg"></div>
+  <div class="lock-dim"></div>
+
+  <div class="lock-wrap">
+    <img class="lock-logo" id="lockLogo" src="assets/logo.png" alt="Jellyfish">
+    <h1 class="lock-title" id="lockTitle">Czas się skończył</h1>
+    <div class="lock-sub" id="lockSub">Wpisz PIN rodzica, aby odblokować</div>
+
+    <div class="lock-card">
+      <div id="phase1">
+        <h2 id="cardTitle">Wpisz PIN</h2>
+        <div class="card-sub" id="cardSub">PIN rodzica</div>
+        <div class="sep"></div>
+        <label for="pin">PIN rodzica</label>
+        <input id="pin" class="lock-input" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
+        <div class="msg" id="msg"></div>
+        <button class="lock-btn" id="unlock">Odblokuj</button>
+      </div>
+      <div id="phase2" class="hidden">
+        <h2 id="p2title">Ile minut dodać?</h2>
+        <div class="card-sub" id="p2sub">Czas został dodany do dzisiejszego limitu.</div>
+        <div class="sep"></div>
+        <label for="mins">Minuty</label>
+        <input id="mins" class="lock-input" type="number" min="1" value="30" style="letter-spacing:0">
+        <div class="msg" id="msg2"></div>
+        <button class="lock-btn green" id="confirmMins">Dodaj czas i odblokuj</button>
+      </div>
+      <button class="lock-btn ghost" id="winl">Zablokuj komputer (Windows + L)</button>
+      <div class="lock-footnote" id="footnote">kliknij logo, aby zobaczyć pomysł</div>
+    </div>
+  </div>
+
+  <button class="power-btn" id="powerBtn" title="Zasilanie">⏻</button>
+  <div class="power-menu hidden" id="powerMenu">
+    <button data-power="shutdown"><span class="ph" id="pwShutdown"></span><span id="pwShutdownTxt">Wyłącz</span></button>
+    <button data-power="restart"><span class="ph" id="pwRestart"></span><span id="pwRestartTxt">Uruchom ponownie</span></button>
+    <button data-power="sleep"><span class="ph" id="pwSleep"></span><span id="pwSleepTxt">Uśpij</span></button>
+    <button data-power="cancel"><span class="ph" id="pwCancel"></span><span id="pwCancelTxt">Anuluj</span></button>
+  </div>
+
+  <div class="fact-bubble hidden" id="factBubble">
+    <div class="fact-label" id="factLabel">Pomysł</div>
+    <div id="factText"></div>
+  </div>
+
+  <script src="renderer/icons.js"></script>
+  <script src="renderer/lock.js"></script>
+</body>
+</html>

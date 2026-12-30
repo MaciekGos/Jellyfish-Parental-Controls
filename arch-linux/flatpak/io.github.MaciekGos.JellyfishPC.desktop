@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Jellyfish Parental Controls
+Name[pl]=Jellyfish Parental Controls
+Comment=Parental controls: screen time limits, schedules and a PIN-protected lock screen
+Comment[pl]=Kontrola rodzicielska: limity czasu, harmonogram i ekran blokady chroniony PIN-em
+Exec=jellyfishpc
+Icon=io.github.MaciekGos.JellyfishPC
+Terminal=false
+Categories=Utility;System;Security;
+Keywords=parental;controls;screen;time;limit;lock;child;rodzic;kontrola;limit;
+StartupNotify=false
+X-GNOME-UsesNotifications=true

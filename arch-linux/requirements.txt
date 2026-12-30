@@ -1,0 +1,13 @@
+# KontrolaRodzicielska - wymagane pakiety
+# Instalacja: pip install -r requirements.txt
+
+pystray>=0.19.5
+Pillow>=10.0.0
+psutil>=5.9.0
+pygame>=2.5.0
+mss>=9.0.0
+# pywin32: potrzebne przez broker_client.py/broker_server.py (nazwane
+# potoki), zeby konto dziecka moglo bezpiecznie odczytac/zapisac PIN,
+# przypisanie roli i dane Appwrite mimo ze config\ jest dla niego
+# calkowicie zablokowany na poziomie systemu - patrz broker_client.py.
+pywin32>=306

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.MaciekGos.JellyfishPC</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary</project_license>
+  <name>Jellyfish Parental Controls</name>
+  <summary>Parental controls with screen time limits and a PIN-protected lock screen</summary>
+  <summary xml:lang="pl">Kontrola rodzicielska z limitami czasu i ekranem blokady chronionym PIN-em</summary>
+  <description>
+    <p>
+      Jellyfish Parental Controls helps parents manage the time a child spends
+      at the computer. Set daily limits per weekday, create a weekly schedule,
+      choose when the computer should be locked, and protect the settings with
+      a parent PIN.
+    </p>
+    <p xml:lang="pl">
+      Jellyfish Parental Controls pomaga rodzicom zarządzać czasem spędzanym
+      przez dziecko przy komputerze. Ustal dzienne limity dla każdego dnia
+      tygodnia, harmonogram tygodniowy, godziny blokady i chroń ustawienia
+      PIN-em rodzica.
+    </p>
+    <ul>
+      <li>Daily and weekly screen time limits</li>
+      <li>Lock screen with remaining time countdown</li>
+      <li>Parent panel with per-child profiles</li>
+      <li>Optional cloud synchronisation via Appwrite</li>
+      <li>Interface in Polish, English, German and Spanish</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.MaciekGos.JellyfishPC.desktop</launchable>
+  <url type="homepage">https://github.com/MaciekGos/Jellyfish-Parental-Controls</url>
+  <url type="bugtracker">https://github.com/MaciekGos/Jellyfish-Parental-Controls/issues</url>
+  <developer id="io.github.maciekgos">
+    <name>MaciekGos</name>
+  </developer>
+  <categories>
+    <category>Utility</category>
+    <category>Security</category>
+  </categories>
+  <icon type="stock">io.github.MaciekGos.JellyfishPC</icon>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.2.7" date="2026-12-19"/>
+  </releases>
+</component>

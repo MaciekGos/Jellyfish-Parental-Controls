@@ -1,0 +1,44 @@
+# Python / test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+
+# Build outputs and packages
+build/
+build_*/
+dist/
+dist_*/
+payload.zip
+payload.sha256
+*.spec.bak
+
+# Logs, backups, temporary files
+*.log
+*.bak
+*.bak_*
+*.tmp
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Node / Electron
+node_modules/
+electron/runtime/
+npm-debug.log*
+
+# Flatpak build state and local flatpak bundles
+.flatpak-builder/
+*.flatpak
+*.flatpak.zip
+
+# Local / editor / assistant files
+.venv/
+venv/
+.vscode/
+.idea/
+.freebuff/
+.cloud-attachments/
+uploads/
+screenshots/

@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Terms of use for Jellyfish Parental Controls.">
+  <title>Terms | Jellyfish Parental Controls</title>
+  <link rel="icon" type="image/png" href="Jellyfish%20Logo.png">
+  <style>
+:root {
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --blue-soft: #e8f0ff;
+  --cyan: #2cc4d6;
+  --cyan-soft: #dff6f9;
+  --yellow: #ffd84d;
+  --bg: #f7fafd;
+  --card: #ffffff;
+  --ink: #142033;
+  --muted: #5d6b7e;
+  --line: #e3eaf3;
+  --radius: 20px;
+  --shadow: 0 10px 30px rgba(20, 32, 51, .07);
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--blue); }
+img { max-width: 100%; }
+a:focus-visible, select:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, .55);
+  outline-offset: 3px;
+}
+.ph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.18em;
+  font-weight: 400;
+  line-height: 1;
+  vertical-align: -.12em;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px max(24px, calc((100% - 1120px) / 2));
+  border-bottom: 1px solid rgba(227, 234, 243, .9);
+  background: rgba(247, 250, 253, .88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -.4px;
+}
+.brand img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; }
+.brand small { display: block; color: var(--muted); font-size: 10px; font-weight: 650; letter-spacing: .01em; }
+.nav-links { display: flex; align-items: center; gap: 8px; }
+.nav-links a {
+  padding: 9px 13px;
+  border-radius: 11px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: background .18s, color .18s;
+}
+.nav-links a:hover { background: var(--blue-soft); color: var(--blue); }
+.nav-links a[aria-current="page"] { background: var(--blue-soft); color: var(--blue); }
+.language-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--blue);
+}
+.language-picker select {
+  max-width: 125px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.language-picker option { background: #fff; color: var(--ink); }
+
+.page-shell { width: min(920px, calc(100% - 40px)); margin: 0 auto; padding: 58px 0 74px; }
+.hero { position: relative; margin-bottom: 28px; text-align: center; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.eyebrow .ph { font-size: 18px; }
+h1 {
+  margin: 17px 0 12px;
+  font-size: clamp(36px, 6vw, 62px);
+  line-height: 1.06;
+  letter-spacing: -2px;
+  font-weight: 800;
+}
+.lead { max-width: 690px; margin: 0 auto; color: var(--muted); font-size: 17px; }
+.updated { margin: 14px 0 0; color: #78879a; font-size: 12px; }
+.updated .ph { margin-right: 4px; color: var(--blue); }
+
+.contact-panel {
+  margin: 0 0 17px;
+  padding: 17px 20px;
+  border: 1px solid #f1e2a6;
+  border-radius: 16px;
+  background: #fff9df;
+  color: #5f511f;
+}
+.contact-heading { display: flex; align-items: center; gap: 9px; color: #27344a; }
+.contact-heading .ph { color: var(--blue); font-size: 22px; }
+.contact-panel p { margin: 7px 0 12px; font-size: 13px; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border: 1px solid rgba(37, 99, 235, .15);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 750;
+}
+.contact-links a:hover { border-color: var(--blue); background: var(--blue-soft); }
+
+.legal-content { display: grid; gap: 13px; }
+.legal-card {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 15px;
+  padding: 23px 25px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  transition: transform .18s, box-shadow .18s;
+}
+.legal-card:hover { transform: translateY(-2px); box-shadow: 0 15px 34px rgba(20, 32, 51, .1); }
+.card-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 25px;
+}
+.legal-card:nth-child(3n + 2) .card-icon { background: var(--cyan-soft); color: #13889a; }
+.legal-card:nth-child(3n) .card-icon { background: #fff3c4; color: #a07a00; }
+.legal-card h2 { margin: 1px 0 8px; font-size: 18px; line-height: 1.35; letter-spacing: -.3px; }
+.legal-card p { margin: 0 0 9px; color: var(--muted); font-size: 14px; }
+.legal-card p:last-child { margin-bottom: 0; }
+.legal-card ul { margin: 9px 0 0; padding-left: 19px; color: var(--muted); font-size: 14px; }
+.legal-card li { margin: 4px 0; padding-left: 3px; }
+
+.source-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 17px; }
+.source-links a {
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 650;
+}
+.source-links a:hover { border-color: var(--blue); background: var(--blue-soft); }
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 20px 0 26px;
+  border-top: 1px solid var(--line);
+  color: #78879a;
+  font-size: 12px;
+}
+.footer a { color: var(--blue); font-weight: 650; white-space: nowrap; }
+.footer a:hover { color: var(--blue-dark); }
+
+@media (max-width: 760px) {
+  .topbar { flex-wrap: wrap; gap: 10px; padding: 10px 16px; }
+  .brand { margin-right: auto; }
+  .nav-links { order: 3; width: 100%; justify-content: space-between; gap: 2px; }
+  .nav-links a { padding: 8px; font-size: 12px; }
+  .page-shell { width: min(100% - 28px, 600px); padding-top: 42px; }
+  .lead { font-size: 15px; }
+  .legal-card { padding: 18px; border-radius: 18px; }
+  .footer { width: min(100% - 28px, 600px); align-items: flex-start; }
+}
+@media (max-width: 420px) {
+  .brand img { width: 34px; height: 34px; }
+  .brand { font-size: 16px; }
+  .language-picker { padding: 6px 8px; }
+  .language-picker select { max-width: 98px; }
+  .nav-links a { padding: 7px 5px; font-size: 11px; }
+  .legal-card { grid-template-columns: 34px minmax(0, 1fr); gap: 11px; }
+  .card-icon { width: 34px; height: 34px; font-size: 20px; }
+  .footer { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+  </style>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body data-page="terms">
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="privacy.html" aria-label="Jellyfish Parental Controls">
+      <img src="Jellyfish%20Logo.png" alt="">
+      <span>Jellyfish <small>Parental Controls</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Legal pages">
+      <a href="privacy.html" data-nav="privacy">Privacy</a>
+      <a href="terms.html" data-nav="terms">Terms</a>
+      <a href="databasegenerating.html" data-nav="database">Appwrite database</a>
+    </nav>
+    <label class="language-picker">
+      <span class="ph" data-icon="globe" aria-hidden="true"></span>
+      <span class="sr-only" id="language-label">Language</span>
+      <select id="language-select" aria-labelledby="language-label">
+        <option value="pl">Polski</option>
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="de">Deutsch</option>
+        <option value="pt">Português</option>
+        <option value="fr">Français</option>
+        <option value="it">Italiano</option>
+        <option value="nl">Nederlands</option>
+        <option value="ru">Русский</option>
+        <option value="uk">Українська</option>
+      </select>
+    </label>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="ph" data-icon="check-circle" aria-hidden="true"></span> Jellyfish Parental Controls</div>
+      <h1 id="page-title">Terms of use</h1>
+      <p class="lead" id="page-lead">Read these terms before installing or using the parental-control application.</p>
+      <p class="updated"><span class="ph" data-icon="clock" aria-hidden="true"></span> <span id="updated-label">Last updated</span>: <time id="updated-date" datetime="2026-11-23">23 November 2026</time></p>
+    </section>
+
+    <aside class="contact-panel">
+      <div class="contact-heading"><span class="ph" data-icon="chat-circle-dots" aria-hidden="true"></span><strong id="contact-heading">Publisher and contact</strong></div>
+      <p id="publication-alert">Publisher: AG SHARE IT. For questions about these terms, contact us through Discord or GitHub Issues. Do not post private information in public channels.</p>
+      <div class="contact-links">
+        <a href="https://discord.gg/kk9Ukm62vq" target="_blank" rel="noopener noreferrer" data-contact="discord">Discord <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/MaciekGos/Jellyfish-Parental-Controls/issues" target="_blank" rel="noopener noreferrer" data-contact="github">GitHub Issues <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+
+    <section id="legal-content" class="legal-content" aria-live="polite">
+      <article class="legal-card"><span class="ph card-icon" data-icon="users-three" aria-hidden="true"></span><div><h2>Authorized use</h2><p>Install and use Jellyfish only on devices you own or are authorized to manage. A parent or guardian is responsible for configuring child accounts and explaining the controls to affected users.</p></div></article>
+      <article class="legal-card"><span class="ph card-icon" data-icon="warning-circle" aria-hidden="true"></span><div><h2>No guarantee of supervision</h2><p>The app is an aid, not a substitute for adult supervision, operating-system security or emergency services. Software, network, account or operating-system failures can interrupt synchronization or limits; it cannot guarantee that a child will never bypass a control.</p></div></article>
+      <article class="legal-card"><span class="ph card-icon" data-icon="database" aria-hidden="true"></span><div><h2>Appwrite and your account</h2><p>When you connect Appwrite, you authorize project and database changes in the account and organization you select. You control project membership, region, account access and deletion. Read the separate database-creation disclosure before authorizing.</p></div></article>
+      <article class="legal-card"><span class="ph card-icon" data-icon="lock-key" aria-hidden="true"></span><div><h2>Elevated system permissions</h2><p>In the standard Windows installation, the watchdog and application run with SYSTEM-level privileges. Install only a build you trust, on a computer you are authorized to administer, and keep Windows and the application updated.</p></div></article>
+      <article class="legal-card"><span class="ph card-icon" data-icon="arrows-clockwise" aria-hidden="true"></span><div><h2>Updates, warranty and law</h2><p>The app can check GitHub for a newer signed release and install it automatically. The software is provided “AS IS” and as available, subject to rights that cannot be excluded under applicable law. AG SHARE IT publishes and maintains this project; contact us through Discord or GitHub Issues.</p></div></article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span id="footer-copy">Third-party components remain subject to their own licenses.</span>
+    <a href="assets/fonts/PHOSPHOR_LICENSE.txt">Phosphor Icons license</a>
+  </footer>
+  <script>
+(() => {
+  "use strict";
+
+  const content = {
+    pl: {
+      locale: "pl-PL",
+      nav: ["Prywatność", "Warunki", "Baza Appwrite"],
+      language: "Język",
+      lastUpdated: "Ostatnia aktualizacja",
+      publisherTitle: "Wydawca i kontakt",
+      privacyRightsTitle: "Twoje prawa i wybór języka",
+      privacyRightsText: "Wybrany język tej strony jest zapamiętywany wyłącznie w lokalnej pamięci przeglądarki i nie jest wysyłany do wydawcy. Dane Appwrite kontroluje administrator projektu; skontaktuj się z nim, aby uzyskać dostęp do danych lub zażądać ich poprawienia albo usunięcia. Tam, gdzie prawo ma zastosowanie, możesz również żądać ograniczenia lub przeniesienia danych, wnieść sprzeciw i złożyć skargę do organu nadzorczego. Pytania do AG SHARE IT kieruj przez Discord lub GitHub Issues, nie publikując danych dziecka.",
+      contactPrivacy: "Wydawca: AG SHARE IT. W sprawach prywatności lub pytań o dane skontaktuj się przez Discord albo GitHub Issues. Nie publikuj danych osobowych ani wrażliwych informacji o dziecku w publicznych kanałach.",
+      contactTerms: "Wydawca: AG SHARE IT. W sprawach dotyczących warunków skontaktuj się przez Discord albo GitHub Issues. Nie publikuj prywatnych informacji w publicznych kanałach.",
+      contactDatabase: "Wydawca: AG SHARE IT. W sprawach konfiguracji Appwrite skontaktuj się przez Discord albo GitHub Issues. Nigdy nie publikuj haseł ani wrażliwych informacji o dziecku.",
+      discord: "Dołącz do Discorda",
+      github: "GitHub Issues",
+      footer: "Elementy zewnętrzne pozostają objęte własnymi licencjami.",
+      phosphor: "Licencja ikon Phosphor",
+      appwritePrivacy: "Polityka prywatności Appwrite",
+      githubPrivacy: "Polityka prywatności GitHub",
+      pages: {
+        privacy: {
+          title: "Polityka prywatności",
+          lead: "Jakie dane aplikacja przechowuje lokalnie, co trafia do Twojego projektu Appwrite i jak nimi zarządzać.",
+          sections: [
+            { icon: "info", title: "Kto przetwarza dane", text: "Jellyfish nie prowadzi centralnej bazy rodzinnej. Po połączeniu Appwrite dane trafiają do projektu wybranego lub autoryzowanego przez Ciebie na Twoim koncie Appwrite. AG SHARE IT publikuje oprogramowanie, ale w zwykłym działaniu aplikacji nie otrzymuje zawartości Twojej bazy." },
+            { icon: "database", title: "Jakie dane są używane", text: "Na komputerze aplikacja przechowuje ustawienia oraz informacje potrzebne do działania kontroli rodzicielskiej:", items: ["lokalne mapowanie kont Windows (w tym SID), role, nazwy kont i urządzeń, limity oraz wykorzystany i pozostały czas;", "hash PIN-u rodzica i lokalne logi diagnostyczne;", "w Appwrite: identyfikator i nazwa urządzenia, limity dzienne i tygodniowe, zużyty/pozostały czas, znaczniki czasu, polecenia rodzica, prośby o dodatkowy czas oraz teksty aktywności lub przepisów dodane przez rodzica;", "token OAuth istnieje tylko w pamięci konfiguratora; sesja Appwrite jest chroniona DPAPI. E-mail i hasło są zapisywane lokalnie wyłącznie po zaznaczeniu opcji automatycznego odnawiania."] },
+            { icon: "shield-check", title: "Cele i odpowiedzialność rodzica", text: "Dane służą do naliczania limitów, synchronizacji stanu urządzeń, obsługi poleceń rodzica i synchronizacji treści dodanych przez rodzica. Rodzic lub opiekun konfiguruje aplikację i odpowiada za posiadanie podstawy prawnej oraz poinformowanie osób, których dane dotyczą. Nie wpisuj do pól aktywności danych wrażliwych." },
+            { icon: "cloud-arrow-up", title: "Usługi zewnętrzne i sieć", text: "Appwrite przetwarza dane w projekcie i regionie wybranym przez użytkownika, zgodnie z własnymi warunkami i polityką prywatności; podczas logowania obsługuje również żądane zakresy profilu i adresu e-mail. Strona pobiera ikony Phosphor z CDN unpkg, który może otrzymać adres IP i standardowe dane żądania. Mniej więcej co 24 godziny aplikacja może sprawdzać GitHub w poszukiwaniu aktualizacji i pobierać wydanie; GitHub może otrzymać standardowe metadane połączenia, takie jak adres IP i wersja klienta. Aplikacja nie wysyła analityki użycia do serwera AG SHARE IT." },
+            { icon: "lock-key", title: "Przechowywanie, bezpieczeństwo i prawa", text: "Dane lokalne pozostają na komputerze do czasu ich usunięcia. Dane Appwrite pozostają w Twoim projekcie do czasu ich usunięcia przez administratora projektu. Zmiana projektu kopiuje rekordy dzieci i ustawienia aktywności, ale nie kasuje danych ze starego projektu. Sekrety lokalne są chronione przez Windows DPAPI i uprawnienia systemu; administrator lub proces SYSTEM może mieć do nich dostęp. Dostęp do danych i ich usunięcie obsługujesz w swoim Appwrite. W sprawie wsparcia użyj Discorda lub GitHub Issues; nie wysyłaj tam danych dziecka." }
+          ]
+        },
+        terms: {
+          title: "Warunki korzystania",
+          lead: "Zasady korzystania z Jellyfish Parental Controls na urządzeniach, którymi masz prawo zarządzać.",
+          sections: [
+            { icon: "users-three", title: "Uprawnione korzystanie", text: "Instaluj i używaj Jellyfish wyłącznie na urządzeniu, które posiadasz lub którym masz prawo zarządzać. Rodzic lub opiekun odpowiada za konfigurację kont dzieci, dobór ustawień i poinformowanie użytkowników o działaniu kontroli." },
+            { icon: "warning-circle", title: "Aplikacja nie zastępuje opieki", text: "Jellyfish jest narzędziem pomocniczym, a nie zamiennikiem nadzoru osoby dorosłej, zabezpieczeń systemu operacyjnego ani usług alarmowych. Błąd aplikacji, sieci, konta lub systemu może przerwać synchronizację albo działanie limitów. Nie gwarantujemy, że użytkownik nigdy nie ominie ograniczeń." },
+            { icon: "lock-key", title: "Uprawnienia Windows", text: "W standardowej instalacji Watchdog i aplikacja działają z uprawnieniami SYSTEM. Instaluj wyłącznie wersję, której ufasz, na komputerze, którego administratorem możesz być. Utrzymuj system i aplikację w aktualnym stanie." },
+            { icon: "database", title: "Appwrite i Twoje konto", text: "Połączenie Appwrite wymaga autoryzacji zmian w organizacji lub projekcie wybranym w przeglądarce. Ty zarządzasz członkami projektu, regionem, dostępem i usuwaniem danych; mogą mieć zastosowanie warunki Appwrite i ewentualne limity lub opłaty tego dostawcy. Przed zgodą przeczytaj osobną informację o tworzeniu bazy." },
+            { icon: "arrows-clockwise", title: "Aktualizacje, odpowiedzialność i prawa", text: "Aplikacja może sprawdzać GitHub i automatycznie instalować nowsze podpisane wydania. Wykonaj kopię zapasową przed aktualizacją. Oprogramowanie udostępniane jest w stanie „takim, jakie jest” i „w miarę dostępności”, w zakresie dozwolonym przez prawo. Żadne postanowienie nie ogranicza praw konsumenta ani odpowiedzialności, których nie można wyłączyć na mocy obowiązującego prawa. Wsparcie: Discord lub GitHub Issues." }
+          ]
+        },
+        database: {
+          title: "Tworzenie projektu i bazy Appwrite",
+          lead: "Dokładny zakres zmian, których konfigurator Jellyfish może dokonać w autoryzowanym koncie Appwrite.",
+          sections: [
+            { icon: "browser", title: "Co zatwierdzasz", text: "Konfigurator otwiera Appwrite w przeglądarce i prosi o OAuth, w tym zakresy dotyczące organizacji, projektów, baz danych, tabel, kolumn, wierszy, użytkowników i sesji projektu. Po zgodzie używa projektu o nazwie „Jellyfish Parental Controls Database”, jeśli jest dostępny; w przeciwnym razie może utworzyć projekt w wybranej organizacji albo użyć projektu wskazanego na ekranie zgody. Token OAuth jest używany lokalnie podczas konfiguracji i nie trafia na serwer AG SHARE IT." },
+            { icon: "database", title: "Co jest tworzone", text: "Ścieżka OAuth tworzy lub uzupełnia bazę `jellyfish_pc`, tabele TablesDB `children`, `fun_facts_sync`, `fun_facts_request`, `new_facts` i `time_requests`, wymagane kolumny oraz dwa początkowe wiersze ustawień. Konfigurator tworzy lub przygotowuje też użytkownika projektu do sesji API. Ręczne połączenie wymaga istniejącej bazy i tabel." },
+            { icon: "info", title: "Jakie rekordy zawierają tabele", text: "Baza przechowuje dane potrzebne do synchronizacji:", items: ["`children`: nazwa/identyfikator urządzenia, rola, limity, wykorzystany i pozostały czas, czas ostatniej aktualizacji oraz polecenia (np. dodaj/odejmij czas, zmień limit, blokuj);", "`time_requests`: identyfikator urządzenia, status prośby o czas i znacznik czasu;", "`fun_facts_sync`: ustawienia oraz teksty przepisów i aktywności dodane przez rodzica; `fun_facts_request`: sygnał synchronizacji;", "`new_facts`: tekst aktywności/przepisu, akcja, opcjonalne przypisanie do dziecka i czas utworzenia."] },
+            { icon: "users-three", title: "Ważne: uprawnienia tabel", text: "Tabele mają uprawnienia `read`, `create`, `update` i `delete` dla roli Appwrite `users`, a zabezpieczenia na poziomie wiersza są wyłączone. Oznacza to, że każdy zalogowany użytkownik tego projektu może odczytywać, tworzyć, zmieniać i usuwać wszystkie rekordy. Ograniczenia brokera w aplikacji nie zawężają tych uprawnień po stronie serwera. Używaj osobnego projektu rodzinnego i dodawaj wyłącznie zaufanych członków." },
+            { icon: "trash", title: "Migracja, usuwanie i kontrola", text: "Przy zmianie projektu Jellyfish kopiuje rekordy dzieci i ustawienia aktywności do nowego projektu, ale nie usuwa starego projektu ani jego danych. Użytkownik odpowiada za kontrolę członków, regionu i kopii zapasowych. Aby zatrzymać dostęp, odwołaj zgodę OAuth; aby usunąć dane, skasuj rekordy lub projekt w Appwrite Console." }
+          ]
+        }
+      }
+    },
+    en: {
+      locale: "en-GB",
+      nav: ["Privacy", "Terms", "Appwrite database"],
+      language: "Language",
+      lastUpdated: "Last updated",
+      publisherTitle: "Publisher and contact",
+      privacyRightsTitle: "Your rights and language choice",
+      privacyRightsText: "The language selected on this page is remembered only in your browser's local storage and is not sent to the publisher. The administrator of your Appwrite project controls those records; contact them to access, correct or delete project data. Where applicable law grants these rights, you may also request restriction or portability, object to processing and complain to a supervisory authority. Contact AG SHARE IT through Discord or GitHub Issues for product questions, but do not post child data.",
+      contactPrivacy: "Publisher: AG SHARE IT. For privacy questions or data requests, contact us through Discord or GitHub Issues. Do not post personal or sensitive child information in public channels.",
+      contactTerms: "Publisher: AG SHARE IT. For questions about these terms, contact us through Discord or GitHub Issues. Do not post private information in public channels.",
+      contactDatabase: "Publisher: AG SHARE IT. For Appwrite setup questions, contact us through Discord or GitHub Issues. Never post credentials or sensitive child information publicly.",
+      discord: "Join Discord",
+      github: "GitHub Issues",
+      footer: "Third-party components remain subject to their own licenses.",
+      phosphor: "Phosphor Icons license",
+      appwritePrivacy: "Appwrite privacy information",
+      githubPrivacy: "GitHub privacy statement",
+      pages: {
+        privacy: {
+          title: "Privacy policy",
+          lead: "What the app stores locally, what goes to your Appwrite project, and how to manage it.",
+          sections: [
+            { icon: "info", title: "Who processes the data", text: "Jellyfish does not operate a central family database. When you connect Appwrite, data is stored in the project you select or authorize in your Appwrite account. AG SHARE IT publishes the software but does not receive your database contents during normal operation." },
+            { icon: "database", title: "Data used by the app", text: "On the computer, the app stores settings and information needed to run parental controls:", items: ["local Windows account mapping (including SID), roles, account/device labels, limits, and used and remaining time;", "a parent-PIN hash and local diagnostic logs;", "in Appwrite: device ID and display name, daily/weekly limits, used/remaining time, timestamps, parent commands, time requests, and parent-authored activity or recipe text;", "the OAuth token exists only in setup memory; the Appwrite session is protected with Windows DPAPI. Email and password are stored locally only if you opt in to automatic renewal."] },
+            { icon: "shield-check", title: "Purposes and parental responsibility", text: "Data supports time limits, device synchronization, parent commands and synchronization of parent-created content. The parent or guardian configures the app and is responsible for having authority and a lawful basis to use affected people's data and for informing them. Do not enter sensitive personal information in activity fields." },
+            { icon: "cloud-arrow-up", title: "External services and network use", text: "Appwrite processes data in the project and region you choose, under its own terms and privacy policy; during sign-in it also handles the requested profile and email scopes. This website loads Phosphor icons from the unpkg CDN, which may receive your IP address and standard request data. About every 24 hours, the app may check GitHub for updates and download a release; GitHub may receive ordinary connection metadata such as an IP address and client version. The app does not send usage analytics to an AG SHARE IT server." },
+            { icon: "lock-key", title: "Storage, security and rights", text: "Local data remains on the computer until removed. Appwrite data remains in your project until its administrator deletes it. Changing projects copies child records and activity settings but does not delete data from the old project. Local secrets are protected with Windows DPAPI and system permissions; an administrator or SYSTEM process may access them. You manage access and deletion in Appwrite. For support, use Discord or GitHub Issues; do not send child data there." }
+          ]
+        },
+        terms: {
+          title: "Terms of use",
+          lead: "Rules for using Jellyfish Parental Controls on devices you are entitled to manage.",
+          sections: [
+            { icon: "users-three", title: "Authorized use", text: "Install and use Jellyfish only on a device you own or are authorized to manage. The parent or guardian is responsible for configuring child accounts, choosing settings and explaining the controls to affected users." },
+            { icon: "warning-circle", title: "Not a substitute for supervision", text: "Jellyfish is an aid, not a substitute for adult supervision, operating-system security or emergency services. App, network, account or operating-system failures can interrupt synchronization or limits. We cannot guarantee that a user will never bypass a restriction." },
+            { icon: "lock-key", title: "Windows privileges", text: "In the standard installation, the Watchdog and app run with SYSTEM-level privileges. Install only a build you trust, on a computer you are authorized to administer. Keep Windows and the app up to date." },
+            { icon: "database", title: "Appwrite and your account", text: "Connecting Appwrite authorizes changes in the organization or project you choose in the browser. You manage project members, region, access and deletion; Appwrite terms and any provider limits or charges may apply. Read the separate database-creation disclosure before consenting." },
+            { icon: "arrows-clockwise", title: "Updates, liability and legal rights", text: "The app may check GitHub and automatically install newer signed releases. Back up your data before updating. The software is provided “as is” and “as available” to the extent permitted by law. Nothing here limits consumer rights or liability that cannot lawfully be excluded. Support: Discord or GitHub Issues." }
+          ]
+        },
+        database: {
+          title: "Appwrite project and database setup",
+          lead: "Exactly what the Jellyfish setup flow may change in an Appwrite account you authorize.",
+          sections: [
+            { icon: "browser", title: "What you authorize", text: "Setup opens Appwrite in your browser and requests OAuth scopes for organization, project, database, table, column, row, project-user and project-session access. If approved, it uses an available project named “Jellyfish Parental Controls Database”; otherwise, it may create a project in the selected organization or use the project selected on the consent screen. The OAuth token is used locally during setup and is not sent to an AG SHARE IT server." },
+            { icon: "database", title: "What may be created", text: "The OAuth setup creates or completes the `jellyfish_pc` database, TablesDB tables `children`, `fun_facts_sync`, `fun_facts_request`, `new_facts` and `time_requests`, their required columns and two initial settings rows. It also creates or provisions a project user for API sessions. Manual connection requires an existing database and tables." },
+            { icon: "info", title: "Records in the tables", text: "The database stores information needed for synchronization:", items: ["`children`: device ID/name, role, limits, used and remaining time, last-updated time, and commands (for example, add/remove time, change limits or lock);", "`time_requests`: device ID, time-request status and timestamp;", "`fun_facts_sync`: settings and parent-authored activity or recipe text; `fun_facts_request`: a synchronization signal;", "`new_facts`: activity/recipe text, action, optional child assignment and creation time."] },
+            { icon: "users-three", title: "Important: table permissions", text: "Tables grant Appwrite role `users` read, create, update and delete permissions, and row-level security is disabled. Every authenticated user in that project can therefore read, create, change and delete all records. The app's broker restrictions do not narrow server-side permissions. Use a dedicated family project and add only trusted members." },
+            { icon: "trash", title: "Migration, deletion and control", text: "When changing projects, Jellyfish copies child records and activity settings to the new project, but does not delete the old project or its data. You control project members, region and backups. To stop access, revoke the OAuth grant; to delete data, remove records or the project in Appwrite Console." }
+          ]
+        }
+      }
+    },
+    es: {
+      locale: "es-ES",
+      nav: ["Privacidad", "Términos", "Base de Appwrite"],
+      language: "Idioma",
+      lastUpdated: "Última actualización",
+      publisherTitle: "Editor y contacto",
+      privacyRightsTitle: "Tus derechos y el idioma",
+      privacyRightsText: "El idioma seleccionado en esta página solo se recuerda en el almacenamiento local del navegador y no se envía al editor. El administrador de tu proyecto Appwrite controla esos registros; contáctalo para acceder, corregir o eliminar los datos. Cuando la ley aplicable reconozca estos derechos, también puedes solicitar limitación o portabilidad, oponerte al tratamiento y reclamar ante una autoridad de control. Para consultas sobre el producto, contacta con AG SHARE IT por Discord o GitHub Issues, sin publicar datos de menores.",
+      contactPrivacy: "Editor: AG SHARE IT. Para consultas de privacidad o solicitudes de datos, contáctanos por Discord o GitHub Issues. No publiques datos personales ni información sensible de menores en canales públicos.",
+      contactTerms: "Editor: AG SHARE IT. Para preguntas sobre estas condiciones, contáctanos por Discord o GitHub Issues. No publiques información privada en canales públicos.",
+      contactDatabase: "Editor: AG SHARE IT. Para consultas sobre la configuración de Appwrite, contáctanos por Discord o GitHub Issues. Nunca publiques credenciales ni datos sensibles de menores.",
+      discord: "Unirse a Discord",
+      github: "GitHub Issues",
+      footer: "Los componentes de terceros conservan sus propias licencias.",
+      phosphor: "Licencia de Phosphor Icons",
+      appwritePrivacy: "Privacidad de Appwrite",
+      githubPrivacy: "Privacidad de GitHub",
+      pages: {
+        privacy: {
+          title: "Política de privacidad",
+          lead: "Qué guarda la aplicación localmente, qué envía a tu proyecto Appwrite y cómo gestionarlo.",
+          sections: [
+            { icon: "info", title: "Quién trata los datos", text: "Jellyfish no opera una base de datos familiar central. Al conectar Appwrite, los datos se guardan en el proyecto que seleccionas o autorizas en tu cuenta de Appwrite. AG SHARE IT publica el software, pero durante el uso normal no recibe el contenido de tu base de datos." },
+            { icon: "database", title: "Datos utilizados", text: "En el ordenador, la aplicación guarda ajustes e información necesaria para los controles parentales:", items: ["asociación local de cuentas de Windows (incluido el SID), roles, nombres de cuentas/dispositivos, límites y tiempo usado/restante;", "hash del PIN parental y registros locales de diagnóstico;", "en Appwrite: ID y nombre del dispositivo, límites diarios/semanales, tiempo usado/restante, fechas, órdenes parentales, solicitudes de tiempo y textos de actividades o recetas creados por los padres;", "el token OAuth solo existe en memoria durante la configuración; la sesión Appwrite está protegida con DPAPI. El correo y la contraseña solo se guardan localmente si activas la renovación automática."] },
+            { icon: "shield-check", title: "Finalidad y responsabilidad parental", text: "Los datos permiten aplicar límites de tiempo, sincronizar dispositivos, ejecutar órdenes parentales y sincronizar contenido creado por los padres. El padre o tutor configura la aplicación y debe tener autoridad y base legal para tratar los datos e informar a las personas afectadas. No introduzcas datos sensibles en los campos de actividades." },
+            { icon: "cloud-arrow-up", title: "Servicios externos y red", text: "Appwrite trata los datos en el proyecto y la región que elijas, conforme a sus propias condiciones y política de privacidad; durante el inicio de sesión también gestiona los permisos solicitados de perfil y correo electrónico. Este sitio carga los iconos Phosphor desde la CDN unpkg, que puede recibir tu IP y datos normales de la solicitud. Aproximadamente cada 24 horas, la aplicación puede consultar GitHub para buscar y descargar actualizaciones; GitHub puede recibir metadatos normales, como la dirección IP y la versión del cliente. La aplicación no envía analítica de uso a un servidor de AG SHARE IT." },
+            { icon: "lock-key", title: "Conservación, seguridad y derechos", text: "Los datos locales permanecen en el ordenador hasta que se eliminan. Los datos de Appwrite permanecen en tu proyecto hasta que los elimine su administrador. Al cambiar de proyecto se copian los registros de menores y ajustes de actividades, pero no se borran del proyecto anterior. Los secretos locales están protegidos por Windows DPAPI y permisos del sistema; un administrador o proceso SYSTEM puede acceder a ellos. Gestiona el acceso y borrado en Appwrite. Para obtener ayuda, usa Discord o GitHub Issues; no envíes allí datos de menores." }
+          ]
+        },
+        terms: {
+          title: "Condiciones de uso",
+          lead: "Reglas para utilizar Jellyfish Parental Controls en dispositivos que tienes derecho a administrar.",
+          sections: [
+            { icon: "users-three", title: "Uso autorizado", text: "Instala y utiliza Jellyfish solo en un dispositivo de tu propiedad o que estés autorizado a administrar. El padre o tutor es responsable de configurar las cuentas infantiles, elegir los ajustes e informar a las personas afectadas." },
+            { icon: "warning-circle", title: "No sustituye la supervisión", text: "Jellyfish es una ayuda, no sustituye la supervisión adulta, la seguridad del sistema operativo ni los servicios de emergencia. Los fallos de la aplicación, red, cuenta o sistema pueden interrumpir la sincronización o los límites. No garantizamos que nadie pueda eludir una restricción." },
+            { icon: "lock-key", title: "Permisos de Windows", text: "En la instalación estándar, Watchdog y la aplicación funcionan con privilegios SYSTEM. Instala solo una versión de confianza en un equipo que estés autorizado a administrar. Mantén Windows y la aplicación actualizados." },
+            { icon: "database", title: "Appwrite y tu cuenta", text: "Al conectar Appwrite, autorizas cambios en la organización o proyecto que elijas en el navegador. Tú administras los miembros, la región, el acceso y el borrado; pueden aplicarse las condiciones, límites o cargos de Appwrite. Lee la información sobre la creación de la base antes de aceptar." },
+            { icon: "arrows-clockwise", title: "Actualizaciones, responsabilidad y derechos", text: "La aplicación puede consultar GitHub e instalar automáticamente versiones firmadas más recientes. Haz una copia de seguridad antes de actualizar. El software se proporciona «tal cual» y «según disponibilidad», en la medida permitida por la ley. Nada limita los derechos de consumidores ni la responsabilidad que no pueda excluirse legalmente. Ayuda: Discord o GitHub Issues." }
+          ]
+        },
+        database: {
+          title: "Configuración del proyecto y la base Appwrite",
+          lead: "Qué cambios puede realizar el asistente de Jellyfish en una cuenta Appwrite que autorices.",
+          sections: [
+            { icon: "browser", title: "Qué autorizas", text: "La configuración abre Appwrite en el navegador y solicita permisos OAuth para la organización, proyectos, bases de datos, tablas, columnas, filas, usuarios y sesiones del proyecto. Si la aceptas, usa un proyecto disponible llamado “Jellyfish Parental Controls Database”; de lo contrario, puede crear uno en la organización elegida o usar el proyecto seleccionado en la pantalla de consentimiento. El token OAuth se usa localmente durante la configuración y no se envía a un servidor de AG SHARE IT." },
+            { icon: "database", title: "Qué se puede crear", text: "La configuración OAuth crea o completa la base `jellyfish_pc`, las tablas TablesDB `children`, `fun_facts_sync`, `fun_facts_request`, `new_facts` y `time_requests`, sus columnas necesarias y dos filas iniciales de ajustes. También crea o prepara un usuario del proyecto para sesiones API. La conexión manual requiere una base y tablas existentes." },
+            { icon: "info", title: "Registros de las tablas", text: "La base guarda la información necesaria para sincronizar:", items: ["`children`: ID/nombre del dispositivo, rol, límites, tiempo usado/restante, última actualización y órdenes parentales;", "`time_requests`: ID del dispositivo, estado de solicitud de tiempo y fecha;", "`fun_facts_sync`: ajustes y textos de actividades o recetas escritos por los padres; `fun_facts_request`: señal de sincronización;", "`new_facts`: texto, acción, asignación opcional a un menor y fecha de creación."] },
+            { icon: "users-three", title: "Importante: permisos de tabla", text: "Las tablas conceden a la función Appwrite `users` permisos de lectura, creación, actualización y borrado; la seguridad por fila está desactivada. Por tanto, cualquier usuario autenticado del proyecto puede leer, crear, cambiar y borrar todos los registros. Las restricciones del broker de la aplicación no limitan los permisos del servidor. Usa un proyecto familiar separado y añade solo personas de confianza." },
+            { icon: "trash", title: "Migración, borrado y control", text: "Al cambiar de proyecto, Jellyfish copia los registros de menores y los ajustes de actividades al nuevo proyecto, pero no elimina el proyecto anterior ni sus datos. Tú controlas los miembros, la región y las copias de seguridad. Para detener el acceso, revoca la autorización OAuth; para borrar datos, elimina los registros o el proyecto en Appwrite Console." }
+          ]
+        }
+      }
+    },
+    de: {
+      locale: "de-DE",
+      nav: ["Datenschutz", "Nutzungsbedingungen", "Appwrite-Datenbank"],
+      language: "Sprache",
+      lastUpdated: "Zuletzt aktualisiert",
+      publisherTitle: "Herausgeber und Kontakt",
+      privacyRightsTitle: "Deine Rechte und Sprachauswahl",
+      privacyRightsText: "Die auf dieser Seite gewählte Sprache wird nur im lokalen Browserspeicher gespeichert und nicht an den Herausgeber gesendet. Der Administrator deines Appwrite-Projekts kontrolliert diese Datensätze; wende dich an ihn, um Projektdaten einzusehen, zu berichtigen oder zu löschen. Soweit das geltende Recht diese Rechte vorsieht, kannst du außerdem Einschränkung oder Übertragbarkeit verlangen, widersprechen und dich bei einer Aufsichtsbehörde beschweren. Produktfragen an AG SHARE IT bitte über Discord oder GitHub Issues; veröffentliche dort keine Kinderdaten.",
+      contactPrivacy: "Herausgeber: AG SHARE IT. Bei Fragen zum Datenschutz oder zu Datenanfragen kontaktiere uns über Discord oder GitHub Issues. Veröffentliche keine personenbezogenen oder sensiblen Kinderdaten in öffentlichen Kanälen.",
+      contactTerms: "Herausgeber: AG SHARE IT. Bei Fragen zu diesen Bedingungen kontaktiere uns über Discord oder GitHub Issues. Veröffentliche keine privaten Informationen in öffentlichen Kanälen.",
+      contactDatabase: "Herausgeber: AG SHARE IT. Bei Fragen zur Appwrite-Einrichtung kontaktiere uns über Discord oder GitHub Issues. Veröffentliche niemals Zugangsdaten oder sensible Kinderdaten.",
+      discord: "Discord beitreten",
+      github: "GitHub Issues",
+      footer: "Komponenten von Drittanbietern unterliegen weiterhin ihren eigenen Lizenzen.",
+      phosphor: "Phosphor-Icons-Lizenz",
+      appwritePrivacy: "Datenschutz bei Appwrite",
+      githubPrivacy: "Datenschutz bei GitHub",
+      pages: {
+        privacy: {
+          title: "Datenschutzerklärung",
+          lead: "Welche Daten die App lokal speichert, was in dein Appwrite-Projekt gelangt und wie du es verwaltest.",
+          sections: [
+            { icon: "info", title: "Wer die Daten verarbeitet", text: "Jellyfish betreibt keine zentrale Familiendatenbank. Bei einer Appwrite-Verbindung werden Daten in dem Projekt gespeichert, das du in deinem Appwrite-Konto auswählst oder autorisierst. AG SHARE IT veröffentlicht die Software, erhält im normalen Betrieb aber keine Inhalte deiner Datenbank." },
+            { icon: "database", title: "Verwendete Daten", text: "Auf dem Computer speichert die App Einstellungen und Informationen für die Kindersicherung:", items: ["lokale Zuordnung von Windows-Konten (einschließlich SID), Rollen, Konto-/Gerätenamen, Zeitlimits sowie verbrauchte und verbleibende Zeit;", "einen Hash der Eltern-PIN und lokale Diagnoseprotokolle;", "in Appwrite: Geräte-ID und Anzeigename, tägliche/wöchentliche Limits, verbrauchte/verbleibende Zeit, Zeitstempel, Elternbefehle, Zeitanfragen sowie von Eltern verfasste Aktivitäts- oder Rezepttexte;", "das OAuth-Token besteht nur während der Einrichtung im Speicher; die Appwrite-Sitzung wird mit Windows DPAPI geschützt. E-Mail und Passwort werden nur bei aktivierter automatischer Verlängerung lokal gespeichert."] },
+            { icon: "shield-check", title: "Zweck und Verantwortung der Eltern", text: "Die Daten dienen Zeitlimits, Gerätesynchronisierung, Elternbefehlen und der Synchronisierung von durch Eltern erstellten Inhalten. Eltern oder Erziehungsberechtigte richten die App ein und müssen zur Datenverarbeitung berechtigt sein, eine Rechtsgrundlage haben und betroffene Personen informieren. Gib keine sensiblen personenbezogenen Daten in Aktivitätsfelder ein." },
+            { icon: "cloud-arrow-up", title: "Externe Dienste und Netzwerk", text: "Appwrite verarbeitet Daten im gewählten Projekt und in der gewählten Region nach den eigenen Bedingungen und der eigenen Datenschutzerklärung; bei der Anmeldung verarbeitet Appwrite außerdem die angeforderten Profil- und E-Mail-Berechtigungen. Diese Website lädt Phosphor-Icons vom unpkg-CDN, das deine IP-Adresse und übliche Anfragedaten erhalten kann. Etwa alle 24 Stunden kann die App GitHub auf Updates prüfen und ein Update herunterladen; GitHub kann übliche Verbindungsdaten wie IP-Adresse und Client-Version erhalten. Die App sendet keine Nutzungsanalyse an einen AG-SHARE-IT-Server." },
+            { icon: "lock-key", title: "Speicherung, Sicherheit und Rechte", text: "Lokale Daten bleiben auf dem Computer, bis sie entfernt werden. Appwrite-Daten bleiben im Projekt, bis der Projektadministrator sie löscht. Beim Projektwechsel werden Kinderdatensätze und Aktivitätseinstellungen kopiert, aber nicht aus dem alten Projekt gelöscht. Lokale Geheimnisse werden durch Windows DPAPI und Systemberechtigungen geschützt; Administratoren oder SYSTEM-Prozesse können darauf zugreifen. Zugriff und Löschung verwaltest du in Appwrite. Support: Discord oder GitHub Issues; sende dort keine Kinderdaten." }
+          ]
+        },
+        terms: {
+          title: "Nutzungsbedingungen",
+          lead: "Regeln für die Nutzung von Jellyfish Parental Controls auf Geräten, die du verwalten darfst.",
+          sections: [
+            { icon: "users-three", title: "Zulässige Nutzung", text: "Installiere und nutze Jellyfish nur auf einem Gerät, das dir gehört oder das du verwalten darfst. Eltern oder Erziehungsberechtigte sind für Kinderkonten, Einstellungen und die Information betroffener Nutzer verantwortlich." },
+            { icon: "warning-circle", title: "Kein Ersatz für Aufsicht", text: "Jellyfish ist ein Hilfsmittel und ersetzt weder die Aufsicht Erwachsener noch Betriebssystemsicherheit oder Notdienste. Fehler der App, des Netzwerks, Kontos oder Betriebssystems können Synchronisierung oder Limits unterbrechen. Wir garantieren nicht, dass Nutzer Beschränkungen niemals umgehen können." },
+            { icon: "lock-key", title: "Windows-Berechtigungen", text: "Bei der Standardinstallation laufen Watchdog und App mit SYSTEM-Rechten. Installiere nur eine vertrauenswürdige Version auf einem Computer, den du verwalten darfst. Halte Windows und die App aktuell." },
+            { icon: "database", title: "Appwrite und dein Konto", text: "Die Appwrite-Verbindung autorisiert Änderungen in der Organisation oder im Projekt, das du im Browser auswählst. Du verwaltest Projektmitglieder, Region, Zugriff und Löschung; Appwrite-Bedingungen sowie Anbieterlimits oder Gebühren können gelten. Lies vor der Zustimmung die separate Erklärung zur Datenbankerstellung." },
+            { icon: "arrows-clockwise", title: "Updates, Haftung und Rechte", text: "Die App kann GitHub prüfen und neuere signierte Versionen automatisch installieren. Erstelle vor Updates eine Sicherung. Die Software wird, soweit gesetzlich zulässig, „wie besehen“ und „wie verfügbar“ bereitgestellt. Zwingende Verbraucherrechte und gesetzlich nicht ausschließbare Haftung bleiben unberührt. Support: Discord oder GitHub Issues." }
+          ]
+        },
+        database: {
+          title: "Einrichtung von Appwrite-Projekt und Datenbank",
+          lead: "Welche Änderungen der Jellyfish-Assistent in einem von dir autorisierten Appwrite-Konto vornehmen kann.",
+          sections: [
+            { icon: "browser", title: "Was du autorisierst", text: "Die Einrichtung öffnet Appwrite im Browser und fordert OAuth-Zugriff auf Organisation, Projekte, Datenbanken, Tabellen, Spalten, Datensätze, Projektbenutzer und Projektsitzungen an. Bei Zustimmung verwendet sie ein verfügbares Projekt namens „Jellyfish Parental Controls Database“; andernfalls kann sie ein Projekt in der gewählten Organisation anlegen oder das auf dem Zustimmungsbildschirm gewählte Projekt verwenden. Das OAuth-Token wird lokal während der Einrichtung genutzt und nicht an einen AG-SHARE-IT-Server gesendet." },
+            { icon: "database", title: "Was angelegt werden kann", text: "Die OAuth-Einrichtung erstellt oder ergänzt die Datenbank `jellyfish_pc`, die TablesDB-Tabellen `children`, `fun_facts_sync`, `fun_facts_request`, `new_facts` und `time_requests`, erforderliche Spalten sowie zwei anfängliche Einstellungsdatensätze. Außerdem wird ein Projektbenutzer für API-Sitzungen angelegt oder eingerichtet. Eine manuelle Verbindung setzt eine bestehende Datenbank und Tabellen voraus." },
+            { icon: "info", title: "Datensätze in den Tabellen", text: "Die Datenbank speichert Informationen für die Synchronisierung:", items: ["`children`: Geräte-ID/-name, Rolle, Limits, verbrauchte/verbleibende Zeit, letzte Aktualisierung und Elternbefehle;", "`time_requests`: Geräte-ID, Status und Zeitstempel einer Zeitanfrage;", "`fun_facts_sync`: Einstellungen und von Eltern verfasste Aktivitäts- oder Rezepttexte; `fun_facts_request`: Synchronisierungssignal;", "`new_facts`: Aktivitätstext, Aktion, optionale Zuordnung zu einem Kind und Erstellungszeit."] },
+            { icon: "users-three", title: "Wichtig: Tabellenberechtigungen", text: "Die Tabellen gewähren der Appwrite-Rolle `users` Lese-, Erstellungs-, Änderungs- und Löschrechte; Row-Level-Security ist deaktiviert. Jeder angemeldete Nutzer des Projekts kann daher alle Datensätze lesen, erstellen, ändern und löschen. Lokale Broker-Beschränkungen der App schränken Serverrechte nicht ein. Verwende ein eigenes Familienprojekt und füge nur vertrauenswürdige Mitglieder hinzu." },
+            { icon: "trash", title: "Migration, Löschung und Kontrolle", text: "Beim Projektwechsel kopiert Jellyfish Kinderdatensätze und Aktivitätseinstellungen in das neue Projekt, löscht aber weder das alte Projekt noch dessen Daten. Du kontrollierst Mitglieder, Region und Sicherungen. Um den Zugriff zu beenden, widerrufe die OAuth-Freigabe; zum Löschen entferne Datensätze oder das Projekt in der Appwrite Console." }
+          ]
+        }
+      }
+    },
+    pt: {
+      locale: "pt-PT",
+      nav: ["Privacidade", "Termos", "Base de dados Appwrite"],
+      language: "Idioma",
+      lastUpdated: "Última atualização",
+      publisherTitle: "Editor e contacto",
+      privacyRightsTitle: "Os teus direitos e a escolha do idioma",
+      privacyRightsText: "O idioma escolhido nesta página é guardado apenas no armazenamento local do navegador e não é enviado ao editor. O administrador do teu projeto Appwrite controla esses registos; contacta-o para aceder, corrigir ou eliminar dados do projeto. Quando a lei aplicável conceder esses direitos, também podes pedir limitação ou portabilidade, opor-te ao tratamento e apresentar reclamação à autoridade de controlo. Para questões sobre o produto, contacta a AG SHARE IT pelo Discord ou GitHub Issues, sem publicar dados de crianças.",
+      contactPrivacy: "Editor: AG SHARE IT. Para questões de privacidade ou pedidos de dados, contacta-nos pelo Discord ou GitHub Issues. Não publiques dados pessoais ou informações sensíveis de crianças em canais públicos.",
+      contactTerms: "Editor: AG SHARE IT. Para dúvidas sobre estes termos, contacta-nos pelo Discord ou GitHub Issues. Não publiques informações privadas em canais públicos.",
+      contactDatabase: "Editor: AG SHARE IT. Para questões sobre a configuração do Appwrite, contacta-nos pelo Discord ou GitHub Issues. Nunca publiques credenciais ou dados sensíveis de crianças.",
+      discord: "Entrar no Discord",
+      github: "GitHub Issues",
+      footer: "Os componentes de terceiros continuam sujeitos às respetivas licenças.",
+      phosphor: "Licença dos ícones Phosphor",
+      appwritePrivacy: "Privacidade do Appwrite",
+      githubPrivacy: "Privacidade do GitHub",
+      pages: {
+        privacy: {
+          title: "Política de privacidade",
+          lead: "Que dados a aplicação guarda localmente, o que é enviado para o teu projeto Appwrite e como os gerir.",
+          sections: [
+            { icon: "info", title: "Quem trata os dados", text: "A Jellyfish não opera uma base de dados familiar central. Ao ligares o Appwrite, os dados são guardados no projeto que selecionas ou autorizas na tua conta Appwrite. A AG SHARE IT publica o software, mas não recebe o conteúdo da tua base de dados durante a utilização normal." },
+            { icon: "database", title: "Dados utilizados", text: "No computador, a aplicação guarda definições e informações necessárias aos controlos parentais:", items: ["associação local de contas Windows (incluindo SID), funções, nomes de contas/dispositivos, limites e tempo utilizado/restante;", "hash do PIN parental e registos locais de diagnóstico;", "no Appwrite: ID e nome do dispositivo, limites diários/semanais, tempo utilizado/restante, datas, comandos parentais, pedidos de tempo e textos de atividades ou receitas escritos pelos pais;", "o token OAuth só existe na memória durante a configuração; a sessão Appwrite é protegida com DPAPI do Windows. O e-mail e a palavra-passe só são guardados localmente se ativares a renovação automática."] },
+            { icon: "shield-check", title: "Finalidade e responsabilidade parental", text: "Os dados permitem aplicar limites de tempo, sincronizar dispositivos, executar comandos parentais e sincronizar conteúdo criado pelos pais. O pai ou tutor configura a aplicação e é responsável por ter autoridade e fundamento legal e por informar as pessoas afetadas. Não introduzas dados pessoais sensíveis nos campos de atividades." },
+            { icon: "cloud-arrow-up", title: "Serviços externos e rede", text: "O Appwrite trata os dados no projeto e região escolhidos, segundo os seus próprios termos e política de privacidade; durante o início de sessão também processa os âmbitos solicitados de perfil e e-mail. Este site carrega os ícones Phosphor a partir da CDN unpkg, que pode receber o teu endereço IP e dados normais do pedido. Aproximadamente a cada 24 horas, a aplicação pode consultar o GitHub para procurar e descarregar atualizações; o GitHub pode receber metadados normais, como endereço IP e versão do cliente. A aplicação não envia análises de utilização para um servidor da AG SHARE IT." },
+            { icon: "lock-key", title: "Conservação, segurança e direitos", text: "Os dados locais permanecem no computador até serem removidos. Os dados Appwrite permanecem no projeto até serem apagados pelo administrador. Ao mudar de projeto, são copiados registos de crianças e definições de atividades, mas os dados do projeto antigo não são apagados. Os segredos locais são protegidos por DPAPI e permissões do Windows; um administrador ou processo SYSTEM poderá aceder-lhes. Gere o acesso e a eliminação no Appwrite. Apoio: Discord ou GitHub Issues; não envies dados de crianças." }
+          ]
+        },
+        terms: {
+          title: "Termos de utilização",
+          lead: "Regras para utilizar Jellyfish Parental Controls em dispositivos que tens autorização para gerir.",
+          sections: [
+            { icon: "users-three", title: "Utilização autorizada", text: "Instala e utiliza Jellyfish apenas num dispositivo que te pertence ou que estás autorizado a gerir. O pai ou tutor é responsável por configurar contas de crianças, escolher as definições e informar as pessoas afetadas." },
+            { icon: "warning-circle", title: "Não substitui supervisão", text: "Jellyfish é uma ferramenta auxiliar, não substitui a supervisão adulta, a segurança do sistema operativo nem serviços de emergência. Falhas da aplicação, rede, conta ou sistema podem interromper a sincronização ou os limites. Não garantimos que um utilizador nunca consiga contornar uma restrição." },
+            { icon: "lock-key", title: "Permissões do Windows", text: "Na instalação padrão, o Watchdog e a aplicação são executados com privilégios SYSTEM. Instala apenas uma versão em que confias, num computador que podes administrar. Mantém o Windows e a aplicação atualizados." },
+            { icon: "database", title: "Appwrite e a tua conta", text: "A ligação ao Appwrite autoriza alterações na organização ou projeto escolhidos no navegador. Tu geres membros, região, acesso e eliminação; podem aplicar-se os termos, limites ou custos do Appwrite. Lê a informação separada sobre a criação da base de dados antes de consentires." },
+            { icon: "arrows-clockwise", title: "Atualizações, responsabilidade e direitos", text: "A aplicação pode consultar o GitHub e instalar automaticamente versões assinadas mais recentes. Faz uma cópia de segurança antes de atualizar. O software é fornecido “tal como está” e “conforme disponível”, na medida permitida por lei. Nada limita direitos do consumidor ou responsabilidades que não possam ser excluídas legalmente. Apoio: Discord ou GitHub Issues." }
+          ]
+        },
+        database: {
+          title: "Configuração do projeto e da base Appwrite",
+          lead: "Exatamente que alterações o assistente Jellyfish pode fazer numa conta Appwrite que autorizes.",
+          sections: [
+            { icon: "browser", title: "O que autorizas", text: "A configuração abre o Appwrite no navegador e pede permissões OAuth para organização, projetos, bases de dados, tabelas, colunas, linhas, utilizadores e sessões do projeto. Se aprovares, utiliza um projeto disponível chamado “Jellyfish Parental Controls Database”; caso contrário, pode criar um projeto na organização selecionada ou utilizar o projeto escolhido no ecrã de consentimento. O token OAuth é usado localmente durante a configuração e não é enviado para um servidor da AG SHARE IT." },
+            { icon: "database", title: "O que pode ser criado", text: "A configuração OAuth cria ou completa a base `jellyfish_pc`, as tabelas TablesDB `children`, `fun_facts_sync`, `fun_facts_request`, `new_facts` e `time_requests`, as colunas necessárias e duas linhas iniciais de definições. Também cria ou prepara um utilizador do projeto para sessões API. A ligação manual requer uma base e tabelas existentes." },
+            { icon: "info", title: "Registos nas tabelas", text: "A base guarda informações necessárias à sincronização:", items: ["`children`: ID/nome do dispositivo, função, limites, tempo utilizado/restante, última atualização e comandos parentais;", "`time_requests`: ID do dispositivo, estado e data do pedido de tempo;", "`fun_facts_sync`: definições e textos de atividades ou receitas escritos pelos pais; `fun_facts_request`: sinal de sincronização;", "`new_facts`: texto, ação, associação opcional a uma criança e data de criação."] },
+            { icon: "users-three", title: "Importante: permissões das tabelas", text: "As tabelas concedem à função Appwrite `users` permissões de leitura, criação, atualização e eliminação; a segurança ao nível da linha está desativada. Assim, qualquer utilizador autenticado do projeto pode ler, criar, alterar e eliminar todos os registos. As restrições do broker local não limitam as permissões do servidor. Usa um projeto familiar dedicado e adiciona apenas membros de confiança." },
+            { icon: "trash", title: "Migração, eliminação e controlo", text: "Ao mudar de projeto, Jellyfish copia registos das crianças e definições de atividades para o novo projeto, mas não elimina o projeto antigo nem os respetivos dados. Controlas membros, região e cópias de segurança. Para parar o acesso, revoga a autorização OAuth; para eliminar dados, apaga os registos ou o projeto na Appwrite Console." }
+          ]
+        }
+      }
+    },
+    fr: {
+      locale: "fr-FR",
+      nav: ["Confidentialité", "Conditions", "Base Appwrite"],
+      language: "Langue",
+      lastUpdated: "Dernière mise à jour",
+      publisherTitle: "Éditeur et contact",
+      privacyRightsTitle: "Vos droits et le choix de la langue",
+      privacyRightsText: "La langue choisie sur cette page est mémorisée uniquement dans le stockage local du navigateur et n’est pas envoyée à l’éditeur. L’administrateur de votre projet Appwrite contrôle ces enregistrements ; contactez-le pour accéder aux données, les rectifier ou les supprimer. Lorsque la loi applicable prévoit ces droits, vous pouvez également demander la limitation ou la portabilité, vous opposer au traitement et saisir une autorité de contrôle. Pour les questions sur le produit, contactez AG SHARE IT sur Discord ou GitHub Issues, sans publier de données d’enfant.",
+      contactPrivacy: "Éditeur : AG SHARE IT. Pour toute question de confidentialité ou demande concernant des données, contactez-nous sur Discord ou GitHub Issues. Ne publiez pas de données personnelles ou sensibles concernant un enfant dans des espaces publics.",
+      contactTerms: "Éditeur : AG SHARE IT. Pour toute question sur ces conditions, contactez-nous sur Discord ou GitHub Issues. Ne publiez aucune information privée dans des espaces publics.",
+      contactDatabase: "Éditeur : AG SHARE IT. Pour toute question sur la configuration Appwrite, contactez-nous sur Discord ou GitHub Issues. Ne publiez jamais d’identifiants ni de données sensibles concernant un enfant.",
+      discord: "Rejoindre Discord",
+      github: "GitHub Issues",
+      footer: "Les composants tiers restent soumis à leurs propres licences.",
+      phosphor: "Licence des icônes Phosphor",
+      appwritePrivacy: "Confidentialité Appwrite",
+      githubPrivacy: "Confidentialité GitHub",
+      pages: {
+        privacy: {
+          title: "Politique de confidentialité",
+          lead: "Données stockées localement, données envoyées à votre projet Appwrite et moyens de les gérer.",
+          sections: [
+            { icon: "info", title: "Qui traite les données", text: "Jellyfish n’exploite pas de base de données familiale centralisée. Lorsque vous connectez Appwrite, les données sont stockées dans le projet que vous sélectionnez ou autorisez dans votre compte Appwrite. AG SHARE IT publie le logiciel, mais ne reçoit pas le contenu de votre base en fonctionnement normal." },
+            { icon: "database", title: "Données utilisées", text: "Sur l’ordinateur, l’application conserve des paramètres et informations nécessaires au contrôle parental :", items: ["association locale des comptes Windows (y compris SID), rôles, noms de comptes/appareils, limites et temps utilisé/restant ;", "empreinte du code PIN parental et journaux de diagnostic locaux ;", "dans Appwrite : identifiant et nom d’appareil, limites quotidiennes/hebdomadaires, temps utilisé/restant, horodatages, commandes parentales, demandes de temps et textes d’activités ou de recettes rédigés par les parents ;", "le jeton OAuth reste en mémoire pendant la configuration ; la session Appwrite est protégée par DPAPI. L’e-mail et le mot de passe ne sont conservés localement que si le renouvellement automatique est activé."] },
+            { icon: "shield-check", title: "Finalités et responsabilité parentale", text: "Ces données servent aux limites de temps, à la synchronisation des appareils, aux commandes parentales et à la synchronisation de contenus créés par les parents. Le parent ou tuteur configure l’application et doit disposer de l’autorité et d’une base légale, ainsi qu’informer les personnes concernées. N’inscrivez pas de données sensibles dans les champs d’activité." },
+            { icon: "cloud-arrow-up", title: "Services externes et réseau", text: "Appwrite traite les données dans le projet et la région choisis, selon ses propres conditions et sa politique de confidentialité ; lors de la connexion, Appwrite traite aussi les autorisations de profil et d’adresse e-mail demandées. Ce site charge les icônes Phosphor depuis le CDN unpkg, qui peut recevoir votre adresse IP et des données ordinaires de requête. Environ toutes les 24 heures, l’application peut vérifier les mises à jour sur GitHub et en télécharger une ; GitHub peut recevoir des métadonnées ordinaires, telles que l’adresse IP et la version du client. L’application n’envoie pas d’analyses d’utilisation à un serveur AG SHARE IT." },
+            { icon: "lock-key", title: "Conservation, sécurité et droits", text: "Les données locales restent sur l’ordinateur jusqu’à leur suppression. Les données Appwrite restent dans votre projet jusqu’à leur suppression par l’administrateur du projet. Un changement de projet copie les enregistrements des enfants et les paramètres d’activité, sans supprimer les données de l’ancien projet. Les secrets locaux sont protégés par DPAPI et les autorisations système ; un administrateur ou processus SYSTEM peut y accéder. Gérez accès et suppression dans Appwrite. Support : Discord ou GitHub Issues ; n’y envoyez pas de données d’enfant." }
+          ]
+        },
+        terms: {
+          title: "Conditions d’utilisation",
+          lead: "Règles d’utilisation de Jellyfish Parental Controls sur les appareils que vous êtes autorisé à gérer.",
+          sections: [
+            { icon: "users-three", title: "Utilisation autorisée", text: "Installez et utilisez Jellyfish uniquement sur un appareil qui vous appartient ou que vous êtes autorisé à gérer. Le parent ou tuteur est responsable de la configuration des comptes enfants, des paramètres choisis et de l’information des utilisateurs concernés." },
+            { icon: "warning-circle", title: "Ne remplace pas la surveillance", text: "Jellyfish est un outil d’assistance, pas un substitut à la surveillance d’un adulte, à la sécurité du système d’exploitation ou aux services d’urgence. Une panne de l’application, du réseau, du compte ou du système peut interrompre la synchronisation ou les limites. Nous ne garantissons pas qu’un utilisateur ne contournera jamais une restriction." },
+            { icon: "lock-key", title: "Privilèges Windows", text: "Dans l’installation standard, Watchdog et l’application fonctionnent avec les privilèges SYSTEM. Installez uniquement une version de confiance sur un ordinateur que vous êtes autorisé à administrer. Maintenez Windows et l’application à jour." },
+            { icon: "database", title: "Appwrite et votre compte", text: "La connexion Appwrite autorise des modifications dans l’organisation ou le projet choisi dans le navigateur. Vous gérez les membres, la région, les accès et la suppression ; les conditions, limites ou frais d’Appwrite peuvent s’appliquer. Lisez la notice distincte sur la création de la base avant d’accepter." },
+            { icon: "arrows-clockwise", title: "Mises à jour, responsabilité et droits", text: "L’application peut consulter GitHub et installer automatiquement les nouvelles versions signées. Sauvegardez vos données avant une mise à jour. Le logiciel est fourni « en l’état » et « selon disponibilité », dans la mesure permise par la loi. Rien ne limite les droits des consommateurs ni les responsabilités qui ne peuvent être exclues légalement. Support : Discord ou GitHub Issues." }
+          ]
+        },
+        database: {
+          title: "Configuration du projet et de la base Appwrite",
+          lead: "Les modifications que l’assistant Jellyfish peut effectuer dans un compte Appwrite que vous autorisez.",
+          sections: [
+            { icon: "browser", title: "Ce que vous autorisez", text: "La configuration ouvre Appwrite dans votre navigateur et demande des autorisations OAuth pour l’organisation, les projets, bases, tables, colonnes, lignes, utilisateurs et sessions de projet. Après approbation, elle utilise un projet disponible nommé « Jellyfish Parental Controls Database » ; sinon, elle peut créer un projet dans l’organisation choisie ou utiliser le projet sélectionné sur l’écran de consentement. Le jeton OAuth est utilisé localement pendant la configuration et n’est pas envoyé à un serveur AG SHARE IT." },
+            { icon: "database", title: "Éléments pouvant être créés", text: "La configuration OAuth crée ou complète la base `jellyfish_pc`, les tables TablesDB `children`, `fun_facts_sync`, `fun_facts_request`, `new_facts` et `time_requests`, leurs colonnes nécessaires et deux lignes initiales de paramètres. Elle crée ou prépare aussi un utilisateur de projet pour les sessions API. La connexion manuelle exige une base et des tables existantes." },
+            { icon: "info", title: "Données des tables", text: "La base conserve les données nécessaires à la synchronisation :", items: ["`children` : identifiant/nom d’appareil, rôle, limites, temps utilisé/restant, dernière mise à jour et commandes parentales ;", "`time_requests` : identifiant d’appareil, état et date de la demande de temps ;", "`fun_facts_sync` : paramètres et textes d’activités ou recettes écrits par les parents ; `fun_facts_request` : signal de synchronisation ;", "`new_facts` : texte, action, association éventuelle à un enfant et date de création."] },
+            { icon: "users-three", title: "Important : droits des tables", text: "Les tables accordent au rôle Appwrite `users` les droits de lecture, création, modification et suppression ; la sécurité au niveau des lignes est désactivée. Tout utilisateur authentifié dans ce projet peut donc lire, créer, modifier et supprimer tous les enregistrements. Les restrictions du broker local ne réduisent pas les droits côté serveur. Utilisez un projet familial dédié et n’ajoutez que des membres de confiance." },
+            { icon: "trash", title: "Migration, suppression et contrôle", text: "Lors d’un changement de projet, Jellyfish copie les enregistrements des enfants et les paramètres d’activité vers le nouveau projet, mais ne supprime ni l’ancien projet ni ses données. Vous contrôlez les membres, la région et les sauvegardes. Pour arrêter l’accès, révoquez l’autorisation OAuth ; pour supprimer les données, supprimez les enregistrements ou le projet dans Appwrite Console." }
+          ]
+        }
+      }
+    },
+    it: {
+      locale: "it-IT",
+      nav: ["Privacy", "Termini", "Database Appwrite"],
+      language: "Lingua",
+      lastUpdated: "Ultimo aggiornamento",
+      publisherTitle: "Editore e contatti",
+      privacyRightsTitle: "I tuoi diritti e la lingua scelta",
+      privacyRightsText: "La lingua scelta in questa pagina viene ricordata solo nella memoria locale del browser e non viene inviata all’editore. L’amministratore del tuo progetto Appwrite controlla questi record; contattalo per accedere ai dati, correggerli o eliminarli. Nei casi previsti dalla legge applicabile puoi anche chiedere limitazione o portabilità, opporti al trattamento e presentare reclamo all’autorità di controllo. Per domande sul prodotto contatta AG SHARE IT tramite Discord o GitHub Issues, senza pubblicare dati dei minori.",
+      contactPrivacy: "Editore: AG SHARE IT. Per domande sulla privacy o richieste relative ai dati, contattaci tramite Discord o GitHub Issues. Non pubblicare dati personali o informazioni sensibili sui minori nei canali pubblici.",
+      contactTerms: "Editore: AG SHARE IT. Per domande su questi termini, contattaci tramite Discord o GitHub Issues. Non pubblicare informazioni private nei canali pubblici.",
+      contactDatabase: "Editore: AG SHARE IT. Per domande sulla configurazione di Appwrite, contattaci tramite Discord o GitHub Issues. Non pubblicare mai credenziali o dati sensibili sui minori.",
+      discord: "Entra su Discord",
+      github: "GitHub Issues",
+      footer: "I componenti di terze parti restano soggetti alle rispettive licenze.",
+      phosphor: "Licenza delle icone Phosphor",
+      appwritePrivacy: "Privacy di Appwrite",
+      githubPrivacy: "Privacy di GitHub",
+      pages: {
+        privacy: {
+          title: "Informativa sulla privacy",
+          lead: "Quali dati l’app salva localmente, cosa invia al tuo progetto Appwrite e come gestirli.",
+          sections: [
+            { icon: "info", title: "Chi tratta i dati", text: "Jellyfish non gestisce un database familiare centralizzato. Collegando Appwrite, i dati vengono salvati nel progetto che selezioni o autorizzi nel tuo account Appwrite. AG SHARE IT pubblica il software, ma durante il normale funzionamento non riceve i contenuti del tuo database." },
+            { icon: "database", title: "Dati utilizzati", text: "Sul computer l’app conserva impostazioni e informazioni necessarie al controllo parentale:", items: ["associazione locale degli account Windows (incluso SID), ruoli, nomi di account/dispositivi, limiti e tempo usato/rimanente;", "hash del PIN genitore e registri diagnostici locali;", "in Appwrite: ID e nome del dispositivo, limiti giornalieri/settimanali, tempo usato/rimanente, date, comandi dei genitori, richieste di tempo e testi di attività o ricette inseriti dai genitori;", "il token OAuth resta in memoria durante la configurazione; la sessione Appwrite è protetta da DPAPI. E-mail e password vengono salvate localmente solo se attivi il rinnovo automatico."] },
+            { icon: "shield-check", title: "Finalità e responsabilità dei genitori", text: "I dati servono per applicare limiti di tempo, sincronizzare i dispositivi, gestire i comandi dei genitori e sincronizzare contenuti creati dai genitori. Il genitore o tutore configura l’app e deve avere l’autorità e una base giuridica, oltre a informare le persone interessate. Non inserire dati personali sensibili nei campi delle attività." },
+            { icon: "cloud-arrow-up", title: "Servizi esterni e rete", text: "Appwrite tratta i dati nel progetto e nella regione scelti, secondo i propri termini e la propria informativa; durante l’accesso gestisce anche gli ambiti richiesti di profilo ed e-mail. Questo sito carica le icone Phosphor dalla CDN unpkg, che può ricevere il tuo indirizzo IP e normali dati della richiesta. Circa ogni 24 ore l’app può controllare GitHub e scaricare aggiornamenti; GitHub può ricevere normali metadati di connessione, come l’indirizzo IP e la versione del client. L’app non invia analisi d’uso a un server AG SHARE IT." },
+            { icon: "lock-key", title: "Conservazione, sicurezza e diritti", text: "I dati locali restano sul computer finché non vengono rimossi. I dati Appwrite restano nel progetto finché l’amministratore non li elimina. Cambiando progetto vengono copiati i record dei minori e le impostazioni delle attività, ma i dati del vecchio progetto non vengono eliminati. I segreti locali sono protetti da Windows DPAPI e dai permessi di sistema; un amministratore o un processo SYSTEM può accedervi. Gestisci accesso e cancellazione in Appwrite. Supporto: Discord o GitHub Issues; non inviare dati dei minori." }
+          ]
+        },
+        terms: {
+          title: "Termini di utilizzo",
+          lead: "Regole per usare Jellyfish Parental Controls sui dispositivi che sei autorizzato a gestire.",
+          sections: [
+            { icon: "users-three", title: "Uso autorizzato", text: "Installa e usa Jellyfish solo su un dispositivo di tua proprietà o che sei autorizzato a gestire. Il genitore o tutore è responsabile della configurazione degli account dei minori, delle impostazioni e dell’informazione degli utenti interessati." },
+            { icon: "warning-circle", title: "Non sostituisce la supervisione", text: "Jellyfish è uno strumento di supporto, non sostituisce la supervisione di un adulto, la sicurezza del sistema operativo o i servizi di emergenza. Problemi dell’app, della rete, dell’account o del sistema possono interrompere sincronizzazione o limiti. Non garantiamo che un utente non possa mai aggirare una restrizione." },
+            { icon: "lock-key", title: "Permessi Windows", text: "Nell’installazione standard, Watchdog e l’app funzionano con privilegi SYSTEM. Installa solo versioni affidabili su un computer che sei autorizzato ad amministrare. Mantieni Windows e l’app aggiornati." },
+            { icon: "database", title: "Appwrite e il tuo account", text: "Collegare Appwrite autorizza modifiche nell’organizzazione o nel progetto selezionato nel browser. Gestisci membri, regione, accesso e cancellazione; possono applicarsi i termini, i limiti o i costi di Appwrite. Leggi l’informativa separata sulla creazione del database prima di acconsentire." },
+            { icon: "arrows-clockwise", title: "Aggiornamenti, responsabilità e diritti", text: "L’app può consultare GitHub e installare automaticamente nuove versioni firmate. Esegui un backup prima di aggiornare. Il software è fornito “così com’è” e “secondo disponibilità”, nei limiti consentiti dalla legge. Nulla limita i diritti dei consumatori o le responsabilità che non possono essere escluse per legge. Supporto: Discord o GitHub Issues." }
+          ]
+        },
+        database: {
+          title: "Configurazione del progetto e del database Appwrite",
+          lead: "Quali modifiche la procedura Jellyfish può apportare a un account Appwrite che autorizzi.",
+          sections: [
+            { icon: "browser", title: "Cosa autorizzi", text: "La configurazione apre Appwrite nel browser e richiede autorizzazioni OAuth per organizzazione, progetti, database, tabelle, colonne, righe, utenti e sessioni del progetto. Se approvata, usa un progetto disponibile chiamato “Jellyfish Parental Controls Database”; altrimenti può crearne uno nell’organizzazione selezionata o usare il progetto selezionato nella schermata di consenso. Il token OAuth viene usato localmente durante la configurazione e non viene inviato a un server AG SHARE IT." },
+            { icon: "database", title: "Cosa può essere creato", text: "La configurazione OAuth crea o completa il database `jellyfish_pc`, le tabelle TablesDB `children`, `fun_facts_sync`, `fun_facts_request`, `new_facts` e `time_requests`, le colonne necessarie e due righe iniziali di impostazioni. Crea o prepara anche un utente del progetto per le sessioni API. La connessione manuale richiede un database e tabelle esistenti." },
+            { icon: "info", title: "Record delle tabelle", text: "Il database conserva i dati necessari alla sincronizzazione:", items: ["`children`: ID/nome del dispositivo, ruolo, limiti, tempo usato/rimanente, ultimo aggiornamento e comandi dei genitori;", "`time_requests`: ID del dispositivo, stato della richiesta di tempo e data;", "`fun_facts_sync`: impostazioni e testi di attività o ricette inseriti dai genitori; `fun_facts_request`: segnale di sincronizzazione;", "`new_facts`: testo, azione, eventuale associazione a un minore e data di creazione."] },
+            { icon: "users-three", title: "Importante: permessi delle tabelle", text: "Le tabelle concedono al ruolo Appwrite `users` permessi di lettura, creazione, aggiornamento ed eliminazione; la sicurezza per riga è disattivata. Ogni utente autenticato nel progetto può quindi leggere, creare, modificare ed eliminare tutti i record. Le limitazioni del broker locale non riducono i permessi del server. Usa un progetto familiare dedicato e aggiungi solo membri fidati." },
+            { icon: "trash", title: "Migrazione, eliminazione e controllo", text: "Quando cambi progetto, Jellyfish copia i record dei minori e le impostazioni delle attività nel nuovo progetto, ma non elimina il vecchio progetto né i suoi dati. Gestisci membri, regione e backup. Per interrompere l’accesso revoca l’autorizzazione OAuth; per eliminare i dati rimuovi i record o il progetto in Appwrite Console." }
+          ]
+        }
+      }
+    },
+    nl: {
+      locale: "nl-NL",
+      nav: ["Privacy", "Voorwaarden", "Appwrite-database"],
+      language: "Taal",
+      lastUpdated: "Laatst bijgewerkt",
+      publisherTitle: "Uitgever en contact",
+      privacyRightsTitle: "Je rechten en taalkeuze",
+      privacyRightsText: "De taalkeuze op deze pagina wordt alleen in de lokale browseropslag onthouden en niet naar de uitgever gestuurd. De beheerder van je Appwrite-project beheert deze records; neem contact met hen op om projectgegevens in te zien, te corrigeren of te verwijderen. Waar toepasselijke wetgeving deze rechten toekent, kun je ook beperking of overdraagbaarheid vragen, bezwaar maken en een klacht indienen bij een toezichthouder. Neem voor productvragen contact op met AG SHARE IT via Discord of GitHub Issues; plaats daar geen kindgegevens.",
+      contactPrivacy: "Uitgever: AG SHARE IT. Neem voor privacyvragen of gegevensverzoeken contact op via Discord of GitHub Issues. Plaats geen persoonsgegevens of gevoelige informatie over kinderen in openbare kanalen.",
+      contactTerms: "Uitgever: AG SHARE IT. Neem voor vragen over deze voorwaarden contact op via Discord of GitHub Issues. Plaats geen privégegevens in openbare kanalen.",
+      contactDatabase: "Uitgever: AG SHARE IT. Neem voor vragen over de Appwrite-configuratie contact op via Discord of GitHub Issues. Plaats nooit inloggegevens of gevoelige informatie over kinderen openbaar.",
+      discord: "Naar Discord",
+      github: "GitHub Issues",
+      footer: "Onderdelen van derden blijven onder hun eigen licenties vallen.",
+      phosphor: "Licentie van Phosphor Icons",
+      appwritePrivacy: "Privacy van Appwrite",
+      githubPrivacy: "Privacy van GitHub",
+      pages: {
+        privacy: {
+          title: "Privacybeleid",
+          lead: "Welke gegevens de app lokaal opslaat, wat naar je Appwrite-project gaat en hoe je dit beheert.",
+          sections: [
+            { icon: "info", title: "Wie gegevens verwerkt", text: "Jellyfish beheert geen centrale gezinsdatabase. Wanneer je Appwrite koppelt, worden gegevens opgeslagen in het project dat je in je Appwrite-account selecteert of autoriseert. AG SHARE IT publiceert de software, maar ontvangt tijdens normaal gebruik geen inhoud uit je database." },
+            { icon: "database", title: "Gebruikte gegevens", text: "Op de computer bewaart de app instellingen en informatie die nodig is voor ouderlijk toezicht:", items: ["lokale koppeling van Windows-accounts (inclusief SID), rollen, account-/apparaatnamen, limieten en gebruikte/resterende tijd;", "een hash van de ouder-PIN en lokale diagnosedata;", "in Appwrite: apparaat-ID en weergavenaam, dag-/weeklimieten, gebruikte/resterende tijd, tijdstempels, ouderopdrachten, tijdverzoeken en door ouders geschreven activiteiten- of receptteksten;", "het OAuth-token bestaat alleen in het geheugen tijdens de configuratie; de Appwrite-sessie wordt met Windows DPAPI beschermd. E-mail en wachtwoord worden alleen lokaal bewaard als je automatisch vernieuwen inschakelt."] },
+            { icon: "shield-check", title: "Doel en verantwoordelijkheid van ouders", text: "De gegevens ondersteunen tijdslimieten, apparaatsynchronisatie, ouderopdrachten en synchronisatie van door ouders gemaakte inhoud. De ouder of voogd configureert de app en moet bevoegd zijn, een rechtsgrond hebben en betrokkenen informeren. Voer geen gevoelige persoonsgegevens in bij activiteiten." },
+            { icon: "cloud-arrow-up", title: "Externe diensten en netwerk", text: "Appwrite verwerkt gegevens in het project en de regio die je kiest, volgens de eigen voorwaarden en het privacybeleid; tijdens het aanmelden verwerkt Appwrite ook de aangevraagde profiel- en e-mailrechten. Deze website laadt Phosphor-iconen vanaf de unpkg-CDN, die je IP-adres en gewone aanvraaggegevens kan ontvangen. Ongeveer elke 24 uur kan de app GitHub controleren op updates en een update downloaden; GitHub kan gewone verbindingsgegevens ontvangen, zoals IP-adres en clientversie. De app stuurt geen gebruiksanalyses naar een AG SHARE IT-server." },
+            { icon: "lock-key", title: "Bewaring, beveiliging en rechten", text: "Lokale gegevens blijven op de computer totdat ze worden verwijderd. Appwrite-gegevens blijven in je project totdat de projectbeheerder ze verwijdert. Bij een projectwissel worden kinderrecords en activiteitsinstellingen gekopieerd, maar niet uit het oude project verwijderd. Lokale geheimen zijn beschermd met Windows DPAPI en systeemrechten; een beheerder of SYSTEM-proces kan erbij. Beheer toegang en verwijdering in Appwrite. Support: Discord of GitHub Issues; stuur daar geen kindgegevens." }
+          ]
+        },
+        terms: {
+          title: "Gebruiksvoorwaarden",
+          lead: "Regels voor het gebruik van Jellyfish Parental Controls op apparaten die je mag beheren.",
+          sections: [
+            { icon: "users-three", title: "Toegestaan gebruik", text: "Installeer en gebruik Jellyfish alleen op een apparaat dat je bezit of mag beheren. De ouder of voogd is verantwoordelijk voor kinderaccounts, instellingen en het informeren van betrokken gebruikers." },
+            { icon: "warning-circle", title: "Geen vervanging voor toezicht", text: "Jellyfish is een hulpmiddel en geen vervanging voor toezicht door volwassenen, beveiliging van het besturingssysteem of hulpdiensten. Problemen met de app, het netwerk, account of systeem kunnen synchronisatie of limieten onderbreken. We garanderen niet dat beperkingen nooit kunnen worden omzeild." },
+            { icon: "lock-key", title: "Windows-rechten", text: "Bij de standaardinstallatie draaien Watchdog en de app met SYSTEM-rechten. Installeer alleen een versie die je vertrouwt op een computer die je mag beheren. Houd Windows en de app bijgewerkt." },
+            { icon: "database", title: "Appwrite en je account", text: "Appwrite koppelen machtigt wijzigingen in de organisatie of het project dat je in de browser kiest. Jij beheert projectleden, regio, toegang en verwijdering; Appwrite-voorwaarden en eventuele limieten of kosten kunnen gelden. Lees vóór toestemming de aparte uitleg over het aanmaken van de database." },
+            { icon: "arrows-clockwise", title: "Updates, aansprakelijkheid en rechten", text: "De app kan GitHub controleren en nieuwere ondertekende versies automatisch installeren. Maak vóór updates een back-up. De software wordt, voor zover wettelijk toegestaan, geleverd “zoals deze is” en “zoals beschikbaar”. Niets beperkt consumentenrechten of aansprakelijkheid die wettelijk niet kan worden uitgesloten. Support: Discord of GitHub Issues." }
+          ]
+        },
+        database: {
+          title: "Appwrite-project en database instellen",
+          lead: "Welke wijzigingen de Jellyfish-configuratie kan uitvoeren in een Appwrite-account dat je autoriseert.",
+          sections: [
+            { icon: "browser", title: "Wat je machtigt", text: "De configuratie opent Appwrite in je browser en vraagt OAuth-rechten voor organisatie, projecten, databases, tabellen, kolommen, records, projectgebruikers en projectsessies. Na goedkeuring gebruikt ze een beschikbaar project met de naam “Jellyfish Parental Controls Database”; anders kan ze een project maken in de gekozen organisatie of het project gebruiken dat op het toestemmingsscherm is geselecteerd. Het OAuth-token wordt lokaal tijdens de configuratie gebruikt en niet naar een AG SHARE IT-server gestuurd." },
+            { icon: "database", title: "Wat kan worden aangemaakt", text: "De OAuth-configuratie maakt of voltooit database `jellyfish_pc`, TablesDB-tabellen `children`, `fun_facts_sync`, `fun_facts_request`, `new_facts` en `time_requests`, vereiste kolommen en twee initiële instellingenrecords. Ook wordt een projectgebruiker voor API-sessies aangemaakt of ingericht. Handmatig koppelen vereist een bestaande database en tabellen." },
+            { icon: "info", title: "Records in de tabellen", text: "De database bewaart gegevens die nodig zijn voor synchronisatie:", items: ["`children`: apparaat-ID/naam, rol, limieten, gebruikte/resterende tijd, laatste update en ouderopdrachten;", "`time_requests`: apparaat-ID, status en tijdstip van een tijdverzoek;", "`fun_facts_sync`: instellingen en door ouders geschreven activiteiten- of receptteksten; `fun_facts_request`: synchronisatiesignaal;", "`new_facts`: tekst, actie, optionele koppeling aan een kind en aanmaaktijd."] },
+            { icon: "users-three", title: "Belangrijk: tabelrechten", text: "De tabellen geven Appwrite-rol `users` lees-, maak-, wijzig- en verwijderrechten; beveiliging op rijniveau staat uit. Elke ingelogde gebruiker in het project kan daarom alle records lezen, maken, wijzigen en verwijderen. De lokale brokerbeperkingen beperken de serverrechten niet. Gebruik een apart gezinsproject en voeg alleen vertrouwde leden toe." },
+            { icon: "trash", title: "Migratie, verwijderen en beheer", text: "Bij een projectwissel kopieert Jellyfish kinderrecords en activiteitsinstellingen naar het nieuwe project, maar verwijdert het oude project of de oude gegevens niet. Jij beheert leden, regio en back-ups. Trek de OAuth-toestemming in om toegang te stoppen; verwijder records of het project in Appwrite Console om gegevens te wissen." }
+          ]
+        }
+      }
+    },
+    ru: {
+      locale: "ru-RU",
+      nav: ["Конфиденциальность", "Условия", "База Appwrite"],
+      language: "Язык",
+      lastUpdated: "Обновлено",
+      publisherTitle: "Издатель и связь",
+      privacyRightsTitle: "Ваши права и выбор языка",
+      privacyRightsText: "Выбранный на этой странице язык сохраняется только в локальном хранилище браузера и не отправляется издателю. Данными проекта Appwrite управляет его администратор; обратитесь к нему для доступа, исправления или удаления записей. Если применимое законодательство предоставляет такие права, вы также можете потребовать ограничения или переноса данных, возразить против обработки и подать жалобу в надзорный орган. По вопросам программы обращайтесь в AG SHARE IT через Discord или GitHub Issues, не публикуя данные детей.",
+      contactPrivacy: "Издатель: AG SHARE IT. По вопросам конфиденциальности или запросам данных свяжитесь с нами через Discord или GitHub Issues. Не публикуйте персональные или чувствительные сведения о детях в открытых каналах.",
+      contactTerms: "Издатель: AG SHARE IT. По вопросам условий свяжитесь с нами через Discord или GitHub Issues. Не публикуйте личную информацию в открытых каналах.",
+      contactDatabase: "Издатель: AG SHARE IT. По вопросам настройки Appwrite свяжитесь с нами через Discord или GitHub Issues. Не публикуйте пароли и чувствительные сведения о детях.",
+      discord: "Открыть Discord",
+      github: "GitHub Issues",
+      footer: "Сторонние компоненты остаются под своими лицензиями.",
+      phosphor: "Лицензия Phosphor Icons",
+      appwritePrivacy: "Конфиденциальность Appwrite",
+      githubPrivacy: "Конфиденциальность GitHub",
+      pages: {
+        privacy: {
+          title: "Политика конфиденциальности",
+          lead: "Какие данные приложение хранит локально, что передаётся в ваш проект Appwrite и как этим управлять.",
+          sections: [
+            { icon: "info", title: "Кто обрабатывает данные", text: "Jellyfish не управляет единой семейной базой данных. При подключении Appwrite данные сохраняются в проекте, который вы выбрали или разрешили в своей учётной записи Appwrite. AG SHARE IT публикует программу, но при обычной работе не получает содержимое вашей базы." },
+            { icon: "database", title: "Используемые данные", text: "На компьютере приложение хранит настройки и данные для родительского контроля:", items: ["локальное сопоставление учётных записей Windows (включая SID), роли, имена учётных записей и устройств, лимиты, использованное и оставшееся время;", "хеш родительского PIN-кода и локальные диагностические журналы;", "в Appwrite: ID и имя устройства, дневные/недельные лимиты, использованное/оставшееся время, временные метки, команды родителя, запросы времени и тексты занятий или рецептов, добавленные родителем;", "токен OAuth находится только в памяти во время настройки; сессия Appwrite защищена DPAPI Windows. Электронная почта и пароль сохраняются локально только при включении автоматического продления."] },
+            { icon: "shield-check", title: "Цели и ответственность родителей", text: "Данные нужны для лимитов времени, синхронизации устройств, команд родителя и синхронизации созданного родителем контента. Родитель или опекун настраивает приложение, отвечает за наличие полномочий и правового основания, а также за информирование затронутых лиц. Не вводите чувствительные персональные данные в поля занятий." },
+            { icon: "cloud-arrow-up", title: "Внешние сервисы и сеть", text: "Appwrite обрабатывает данные в выбранных вами проекте и регионе согласно собственным условиям и политике конфиденциальности; при входе также обрабатываются запрошенные данные профиля и электронной почты. Этот сайт загружает значки Phosphor с CDN unpkg, который может получить IP-адрес и обычные данные запроса. Примерно раз в 24 часа приложение может проверять GitHub и загружать обновления; GitHub может получить обычные метаданные соединения, например IP-адрес и версию клиента. Приложение не отправляет аналитику использования на сервер AG SHARE IT." },
+            { icon: "lock-key", title: "Хранение, безопасность и права", text: "Локальные данные остаются на компьютере до удаления. Данные Appwrite остаются в вашем проекте, пока администратор проекта их не удалит. При смене проекта записи детей и настройки занятий копируются, но не удаляются из старого проекта. Локальные секреты защищены DPAPI Windows и системными разрешениями; администратор или процесс SYSTEM может получить к ним доступ. Управляйте доступом и удалением в Appwrite. Поддержка: Discord или GitHub Issues; не отправляйте туда данные детей." }
+          ]
+        },
+        terms: {
+          title: "Условия использования",
+          lead: "Правила использования Jellyfish Parental Controls на устройствах, которыми вы вправе управлять.",
+          sections: [
+            { icon: "users-three", title: "Разрешённое использование", text: "Устанавливайте и используйте Jellyfish только на устройстве, принадлежащем вам или находящемся под вашим управлением. Родитель или опекун отвечает за настройку детских учётных записей, параметров и информирование пользователей." },
+            { icon: "warning-circle", title: "Не заменяет присмотр", text: "Jellyfish - вспомогательное средство, а не замена присмотру взрослых, безопасности операционной системы или службам экстренной помощи. Сбои программы, сети, учётной записи или системы могут нарушить синхронизацию и лимиты. Мы не гарантируем, что ограничения невозможно обойти." },
+            { icon: "lock-key", title: "Права Windows", text: "При стандартной установке Watchdog и приложение работают с правами SYSTEM. Устанавливайте только доверенную версию на компьютере, которым вправе администрировать. Обновляйте Windows и приложение." },
+            { icon: "database", title: "Appwrite и ваша учётная запись", text: "Подключение Appwrite разрешает изменения в выбранной в браузере организации или проекте. Вы управляете участниками проекта, регионом, доступом и удалением; могут применяться условия, ограничения или платежи Appwrite. Перед согласием прочитайте отдельное описание создания базы данных." },
+            { icon: "arrows-clockwise", title: "Обновления, ответственность и права", text: "Приложение может проверять GitHub и автоматически устанавливать более новые подписанные версии. Перед обновлением создайте резервную копию. Программа предоставляется «как есть» и «по мере доступности» в пределах, разрешённых законом. Это не ограничивает права потребителей или ответственность, от которых нельзя отказаться по закону. Поддержка: Discord или GitHub Issues." }
+          ]
+        },
+        database: {
+          title: "Настройка проекта и базы Appwrite",
+          lead: "Какие изменения мастер Jellyfish может выполнить в разрешённой вами учётной записи Appwrite.",
+          sections: [
+            { icon: "browser", title: "Что вы разрешаете", text: "Мастер открывает Appwrite в браузере и запрашивает OAuth-доступ к организации, проектам, базам данных, таблицам, столбцам, записям, пользователям и сессиям проекта. После согласия он использует доступный проект «Jellyfish Parental Controls Database»; иначе может создать проект в выбранной организации или использовать проект, выбранный на экране согласия. Токен OAuth применяется локально во время настройки и не отправляется на сервер AG SHARE IT." },
+            { icon: "database", title: "Что может быть создано", text: "Настройка OAuth создаёт или дополняет базу `jellyfish_pc`, таблицы TablesDB `children`, `fun_facts_sync`, `fun_facts_request`, `new_facts` и `time_requests`, необходимые столбцы и две начальные записи настроек. Также создаётся или настраивается пользователь проекта для API-сессий. Для ручного подключения база и таблицы должны уже существовать." },
+            { icon: "info", title: "Записи таблиц", text: "В базе хранятся данные для синхронизации:", items: ["`children`: ID/имя устройства, роль, лимиты, использованное/оставшееся время, время обновления и команды родителя;", "`time_requests`: ID устройства, статус запроса времени и временная метка;", "`fun_facts_sync`: настройки и тексты занятий или рецептов от родителей; `fun_facts_request`: сигнал синхронизации;", "`new_facts`: текст, действие, необязательная привязка к ребёнку и время создания."] },
+            { icon: "users-three", title: "Важно: права таблиц", text: "Таблицы предоставляют роли Appwrite `users` права чтения, создания, изменения и удаления; защита на уровне строк отключена. Поэтому любой вошедший пользователь проекта может читать, создавать, менять и удалять все записи. Ограничения локального брокера не сужают серверные права. Используйте отдельный семейный проект и добавляйте только доверенных участников." },
+            { icon: "trash", title: "Перенос, удаление и управление", text: "При смене проекта Jellyfish копирует записи детей и настройки занятий в новый проект, но не удаляет старый проект или его данные. Вы управляете участниками, регионом и резервными копиями. Чтобы прекратить доступ, отзовите разрешение OAuth; чтобы удалить данные, удалите записи или проект в Appwrite Console." }
+          ]
+        }
+      }
+    },
+    uk: {
+      locale: "uk-UA",
+      nav: ["Конфіденційність", "Умови", "База Appwrite"],
+      language: "Мова",
+      lastUpdated: "Оновлено",
+      publisherTitle: "Видавець і контакт",
+      privacyRightsTitle: "Ваші права та вибір мови",
+      privacyRightsText: "Вибрана на цій сторінці мова зберігається лише в локальному сховищі браузера й не надсилається видавцю. Даними проєкту Appwrite керує його адміністратор; зверніться до нього для доступу, виправлення або видалення записів. Якщо застосовне законодавство надає такі права, ви також можете вимагати обмеження чи перенесення даних, заперечити проти обробки та подати скаргу до наглядового органу. Із запитаннями про програму звертайтеся до AG SHARE IT через Discord або GitHub Issues, не публікуючи дані дітей.",
+      contactPrivacy: "Видавець: AG SHARE IT. Із запитаннями про конфіденційність або дані звертайтеся через Discord чи GitHub Issues. Не публікуйте персональні або чутливі дані дітей у відкритих каналах.",
+      contactTerms: "Видавець: AG SHARE IT. Із запитаннями щодо цих умов звертайтеся через Discord чи GitHub Issues. Не публікуйте приватну інформацію у відкритих каналах.",
+      contactDatabase: "Видавець: AG SHARE IT. Із запитаннями щодо налаштування Appwrite звертайтеся через Discord чи GitHub Issues. Ніколи не публікуйте паролі або чутливі дані дітей.",
+      discord: "Перейти до Discord",
+      github: "GitHub Issues",
+      footer: "Сторонні компоненти залишаються під дією власних ліцензій.",
+      phosphor: "Ліцензія Phosphor Icons",
+      appwritePrivacy: "Конфіденційність Appwrite",
+      githubPrivacy: "Конфіденційність GitHub",
+      pages: {
+        privacy: {
+          title: "Політика конфіденційності",
+          lead: "Які дані програма зберігає локально, що надходить до вашого проєкту Appwrite і як цим керувати.",
+          sections: [
+            { icon: "info", title: "Хто обробляє дані", text: "Jellyfish не керує центральною сімейною базою даних. Після підключення Appwrite дані зберігаються у проєкті, який ви вибрали або авторизували у своєму обліковому записі Appwrite. AG SHARE IT публікує програму, але під час звичайної роботи не отримує вміст вашої бази." },
+            { icon: "database", title: "Дані, які використовуються", text: "На комп’ютері програма зберігає налаштування та дані для батьківського контролю:", items: ["локальне зіставлення облікових записів Windows (включно з SID), ролі, назви облікових записів/пристроїв, ліміти, використаний і залишковий час;", "хеш батьківського PIN-коду та локальні діагностичні журнали;", "в Appwrite: ID і назва пристрою, денні/тижневі ліміти, використаний/залишковий час, часові мітки, команди батьків, запити часу та тексти занять або рецептів від батьків;", "токен OAuth існує лише в пам’яті під час налаштування; сесія Appwrite захищена DPAPI Windows. Електронна пошта й пароль зберігаються локально лише за ввімкненої автоматичної авторизації."] },
+            { icon: "shield-check", title: "Мета та відповідальність батьків", text: "Дані потрібні для лімітів часу, синхронізації пристроїв, команд батьків і синхронізації створеного батьками вмісту. Батьки або опікун налаштовують програму, відповідають за повноваження й правову підставу та мають повідомити зацікавлених осіб. Не вводьте чутливі персональні дані в поля занять." },
+            { icon: "cloud-arrow-up", title: "Зовнішні служби та мережа", text: "Appwrite обробляє дані у вибраному проєкті й регіоні згідно зі своїми умовами та політикою конфіденційності; під час входу Appwrite також обробляє запитані дані профілю й електронної пошти. Цей сайт завантажує іконки Phosphor з CDN unpkg, який може отримати IP-адресу та звичайні дані запиту. Приблизно кожні 24 години програма може перевіряти GitHub і завантажувати оновлення; GitHub може отримати звичайні метадані з’єднання, наприклад IP-адресу та версію клієнта. Програма не надсилає аналітику використання на сервер AG SHARE IT." },
+            { icon: "lock-key", title: "Зберігання, безпека та права", text: "Локальні дані залишаються на комп’ютері, доки їх не видалять. Дані Appwrite залишаються у вашому проєкті, доки їх не видалить адміністратор проєкту. Під час зміни проєкту записи дітей і налаштування занять копіюються, але не видаляються зі старого проєкту. Локальні секрети захищені DPAPI Windows і системними дозволами; адміністратор або процес SYSTEM може їх отримати. Керуйте доступом і видаленням в Appwrite. Підтримка: Discord або GitHub Issues; не надсилайте туди дані дітей." }
+          ]
+        },
+        terms: {
+          title: "Умови використання",
+          lead: "Правила використання Jellyfish Parental Controls на пристроях, якими ви маєте право керувати.",
+          sections: [
+            { icon: "users-three", title: "Дозволене використання", text: "Встановлюйте й використовуйте Jellyfish лише на пристрої, який вам належить або яким ви маєте право керувати. Батьки або опікун відповідають за облікові записи дітей, налаштування та інформування користувачів." },
+            { icon: "warning-circle", title: "Не замінює нагляд", text: "Jellyfish є допоміжним засобом, а не заміною нагляду дорослих, безпеки операційної системи чи екстрених служб. Збої програми, мережі, облікового запису чи системи можуть перервати синхронізацію або ліміти. Ми не гарантуємо, що обмеження неможливо обійти." },
+            { icon: "lock-key", title: "Права Windows", text: "У стандартному встановленні Watchdog і програма працюють із правами SYSTEM. Встановлюйте лише версію, якій довіряєте, на комп’ютері, яким маєте право адмініструвати. Оновлюйте Windows і програму." },
+            { icon: "database", title: "Appwrite і ваш обліковий запис", text: "Підключення Appwrite дозволяє зміни в організації або проєкті, які ви вибрали у браузері. Ви керуєте учасниками проєкту, регіоном, доступом і видаленням; можуть діяти умови, обмеження чи оплата Appwrite. Перед згодою прочитайте окреме повідомлення про створення бази." },
+            { icon: "arrows-clockwise", title: "Оновлення, відповідальність і права", text: "Програма може перевіряти GitHub і автоматично встановлювати новіші підписані версії. Перед оновленням зробіть резервну копію. Програмне забезпечення надається «як є» та «за наявності» в межах, дозволених законом. Ніщо не обмежує права споживачів або відповідальність, яку не можна виключити за законом. Підтримка: Discord або GitHub Issues." }
+          ]
+        },
+        database: {
+          title: "Налаштування проєкту й бази Appwrite",
+          lead: "Які саме зміни майстер Jellyfish може виконати в авторизованому вами обліковому записі Appwrite.",
+          sections: [
+            { icon: "browser", title: "Що ви дозволяєте", text: "Налаштування відкриває Appwrite у браузері й запитує OAuth-доступ до організації, проєктів, баз даних, таблиць, стовпців, рядків, користувачів і сесій проєкту. Після згоди воно використовує доступний проєкт «Jellyfish Parental Controls Database»; інакше може створити проєкт у вибраній організації або використати проєкт, вибраний на екрані згоди. Токен OAuth використовується локально під час налаштування й не надсилається на сервер AG SHARE IT." },
+            { icon: "database", title: "Що може бути створено", text: "Налаштування OAuth створює або доповнює базу `jellyfish_pc`, таблиці TablesDB `children`, `fun_facts_sync`, `fun_facts_request`, `new_facts` і `time_requests`, потрібні стовпці та два початкові рядки налаштувань. Також створюється або готується користувач проєкту для API-сесій. Для ручного підключення база й таблиці мають уже існувати." },
+            { icon: "info", title: "Записи в таблицях", text: "База зберігає дані, необхідні для синхронізації:", items: ["`children`: ID/назва пристрою, роль, ліміти, використаний/залишковий час, останнє оновлення та команди батьків;", "`time_requests`: ID пристрою, стан запиту часу й часова мітка;", "`fun_facts_sync`: налаштування й тексти занять або рецептів від батьків; `fun_facts_request`: сигнал синхронізації;", "`new_facts`: текст, дія, необов’язкове призначення дитині та час створення."] },
+            { icon: "users-three", title: "Важливо: дозволи таблиць", text: "Таблиці надають ролі Appwrite `users` дозволи читати, створювати, змінювати й видаляти записи; безпеку на рівні рядків вимкнено. Тому кожен автентифікований користувач проєкту може працювати з усіма записами. Обмеження локального брокера не звужують дозволи сервера. Використовуйте окремий сімейний проєкт і додавайте лише довірених учасників." },
+            { icon: "trash", title: "Перенесення, видалення та контроль", text: "Під час зміни проєкту Jellyfish копіює записи дітей і налаштування занять до нового проєкту, але не видаляє старий проєкт чи його дані. Ви контролюєте учасників, регіон і резервні копії. Щоб припинити доступ, відкличте дозвіл OAuth; щоб видалити дані, видаліть записи або проєкт у Appwrite Console." }
+          ]
+        }
+      }
+    }
+  };
+
+  const page = document.body.dataset.page;
+  const langKey = "jellyfish-legal-language";
+  const supported = Object.keys(content);
+  const select = document.getElementById("language-select");
+
+  function getSavedLanguage() {
+    try {
+      const saved = localStorage.getItem(langKey);
+      return supported.includes(saved) ? saved : "";
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function detectLanguage() {
+    const candidates = navigator.languages && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language || ""];
+    for (const candidate of candidates) {
+      const short = candidate.toLowerCase().split(/[-_]/)[0];
+      if (supported.includes(short)) return short;
+    }
+    return "en";
+  }
+
+  function setIcon(element, name) {
+    element.classList.add("ph", `ph-${name}`);
+    element.textContent = "";
+  }
+
+  function makeCard(section) {
+    const article = document.createElement("article");
+    article.className = "legal-card";
+    const icon = document.createElement("span");
+    icon.className = "ph card-icon";
+    icon.setAttribute("aria-hidden", "true");
+    setIcon(icon, section.icon);
+    const body = document.createElement("div");
+    const heading = document.createElement("h2");
+    heading.textContent = section.title;
+    body.appendChild(heading);
+    const paragraph = document.createElement("p");
+    paragraph.textContent = section.text;
+    body.appendChild(paragraph);
+    if (section.items) {
+      const list = document.createElement("ul");
+      for (const item of section.items) {
+        const li = document.createElement("li");
+        li.textContent = item;
+        list.appendChild(li);
+      }
+      body.appendChild(list);
+    }
+    article.append(icon, body);
+    return article;
+  }
+
+  function render(language) {
+    const dictionary = content[language] || content.en;
+    const documentCopy = dictionary.pages[page] || dictionary.pages.privacy;
+    document.documentElement.lang = language;
+    document.title = `${documentCopy.title} | Jellyfish Parental Controls`;
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.content = documentCopy.lead;
+    document.getElementById("page-title").textContent = documentCopy.title;
+    document.getElementById("page-lead").textContent = documentCopy.lead;
+    document.getElementById("updated-label").textContent = dictionary.lastUpdated;
+    document.getElementById("updated-date").textContent = new Date("2026-11-23T12:00:00Z")
+      .toLocaleDateString(dictionary.locale, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+    document.getElementById("contact-heading").textContent = dictionary.publisherTitle;
+    document.getElementById("publication-alert").textContent = dictionary[`contact${page[0].toUpperCase()}${page.slice(1)}`];
+    document.getElementById("language-label").textContent = dictionary.language;
+    document.getElementById("footer-copy").textContent = dictionary.footer;
+
+    document.querySelectorAll("[data-nav]").forEach((link, index) => {
+      link.textContent = dictionary.nav[index];
+      if (link.dataset.nav === page) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+    document.querySelectorAll("[data-contact]").forEach(link => {
+      const label = link.dataset.contact === "discord" ? dictionary.discord : dictionary.github;
+      link.firstChild.textContent = label;
+    });
+    const appwriteLink = document.querySelector('[data-link="appwrite"]');
+    const githubLink = document.querySelector('[data-link="github-policy"]');
+    if (appwriteLink) appwriteLink.firstChild.textContent = dictionary.appwritePrivacy + " ";
+    if (githubLink) githubLink.firstChild.textContent = dictionary.githubPrivacy + " ";
+    document.querySelector(".footer a").textContent = dictionary.phosphor;
+
+    const region = document.getElementById("legal-content");
+    const sections = [...documentCopy.sections];
+    if (page === "privacy") {
+      sections.push({
+        icon: "eye",
+        title: dictionary.privacyRightsTitle,
+        text: dictionary.privacyRightsText
+      });
+    }
+    region.replaceChildren(...sections.map(makeCard));
+    document.querySelectorAll("[data-icon]").forEach(element => setIcon(element, element.dataset.icon));
+    if (select) select.value = language;
+  }
+
+  if (select) {
+    select.addEventListener("change", () => {
+      const language = supported.includes(select.value) ? select.value : "en";
+      try { localStorage.setItem(langKey, language); } catch (_) {}
+      render(language);
+    });
+  }
+
+  render(getSavedLanguage() || detectLanguage());
+})();
+
+  </script>
+</body>
+</html>

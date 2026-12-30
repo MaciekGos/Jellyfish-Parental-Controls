@@ -1,0 +1,31 @@
+[Unit]
+Description=Jellyfish Parental Controls
+After=graphical-session.target
+PartOf=graphical-session.target
+# 0 = bez limitu restartów. Klucz MUSI być w [Unit] - w [Service] systemd
+# go ignoruje („Unknown key”), a wtedy Restart=always po kilku awariach
+# przestaje podnosić aplikację i wygląda to jak brak autostartu.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/usr/share/jellyfishpc
+# Launcher (a nie main.py) wykrywa DISPLAY/XAUTHORITY i czeka na XWayland.
+# JELLYFISHPC_WATCHDOG=0, bo restarty robi systemd (Restart=always).
+ExecStart=/usr/bin/jellyfishpc
+Environment=JELLYFISHPC_WATCHDOG=0
+Restart=always
+# Druga instancja (gdy rootowy watchdog zdążył już wystartować aplikację)
+# kończy się kodem 0 - bez tego Restart=always wznawiałby ją co 2 s
+# w pętli.
+RestartPreventExitStatus=0
+RestartSec=2
+Environment=PYTHONUNBUFFERED=1
+Environment=PYSTRAY_BACKEND=appindicator
+PassEnvironment=DISPLAY XAUTHORITY WAYLAND_DISPLAY XDG_SESSION_TYPE XDG_RUNTIME_DIR DBUS_SESSION_BUS_ADDRESS XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP
+TimeoutStopSec=5
+
+[Install]
+# default.target, nie graphical-session.target: KDE Plasma nie zawsze
+# aktywuje graphical-session.target.
+WantedBy=default.target

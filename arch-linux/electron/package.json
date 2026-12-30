@@ -1,0 +1,16 @@
+{
+  "name": "jellyfish-electron",
+  "version": "0.1.0",
+  "description": "Elektronowa warstwa UI dla panelu rodzica i konfiguratora JellyfishPC (logika pozostaje w Pythonie).",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.2.0"
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
+  }
+}

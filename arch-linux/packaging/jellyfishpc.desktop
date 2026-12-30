@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Jellyfish Parental Controls
+Comment=Kontrola rodzicielska Jellyfish (Linux)
+Exec=/usr/bin/jellyfishpc
+TryExec=/usr/bin/jellyfishpc
+Icon=jellyfishpc
+Terminal=false
+Categories=System;Security;
+StartupNotify=false
+StartupWMClass=jellyfish

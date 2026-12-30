@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>JellyfishPC - Panel</title>
+  <link rel="stylesheet" href="shared.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <div class="loading" style="padding:24px">Ładowanie…</div>
+  </div>
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody"></div>
+      <div class="modal-actions">
+        <button id="modalCancel" class="ghost btn"></button>
+        <button id="modalOk" class="primary btn accent"></button>
+      </div>
+    </div>
+  </div>
+  <script src="icons.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>
